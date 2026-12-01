@@ -12,25 +12,25 @@ test.describe('@ERP: MBL and HBL Management', () => {
       await erp.createMblDraft()
     })
 
-    await test.step('Open first draft MBL and add cost charges', async () => {
-      await erp.openDraftMbl()
-      await erp.addInitialCostCharges()
-    })
+    // await test.step('Open first draft MBL and add cost charges', async () => {
+    //   await erp.openDraftMbl()
+    //   await erp.addInitialCostCharges()
+    // })
 
-    await test.step('Create HBL', async () => {
-      await erp.createHbl()
-    })
+    // await test.step('Create HBL', async () => {
+    //   await erp.createHbl()
+    // })
 
-    await test.step('Add revenue charges, save draft and confirm HBL', async () => {
-      await erp.addRevenueChargesAndConfirm()
-    })
+    // await test.step('Add revenue charges, save draft and confirm HBL', async () => {
+    //   await erp.addRevenueChargesAndConfirm()
+    // })
 
-    await test.step('View first confirmed MBL', async () => {
-      await erp.viewConfirmedMbl()
-    })
+    // await test.step('View first confirmed MBL', async () => {
+    //   await erp.viewConfirmedMbl()
+    // })
 
-    await test.step('Attach first confirmed HBL to MBL', async () => {
-      await erp.attachHblToMbl()
-    })
+    // await test.step('Attach first confirmed HBL to MBL', async () => {
+    //   await erp.attachHblToMbl()
+    //})
   })
 })

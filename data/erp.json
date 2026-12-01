@@ -25,7 +25,8 @@
     "etd": { "nextMonth": 1, "day": "15" },
     "eta": { "nextMonth": 2, "day": "31", "nth": 1 },
     "poloption":"INNSA - Nhava Sheva",
-    "podoption":"USNYC - New York"
+    "podoption":"USNYC - New York",
+    "numberPrefix": "NSACS"
   },
 
   "initialCosts": {

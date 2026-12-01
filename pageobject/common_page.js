@@ -12,6 +12,7 @@ export const commonLocators = {
   oceanFreight: '//span[text()="Ocean Freight"]',
   confirmBtn: 'role=button[name="Confirm"]',
   saveDraftBtn: 'role=button[name="Save Draft"]',
-  errorMessage: 'Expected element was not visible on the ERP page' 
+  gstdropdown:'//span[text()="Select Tax Mode"]',
+  
 
 }

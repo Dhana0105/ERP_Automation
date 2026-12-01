@@ -19,7 +19,7 @@ export const mblLocators = {
   voyageInput: 'role=textbox[name="Voyage no."]',
   cancelDraftBtn: '//button[normalize-space(text())="Cancel"]',
   updateDraftBtn: '(//button[contains(@class,"inline-flex items-center")])[3]',
-    //hblupdateshipmentBtn: "//button[normalize-space(text())='Update Shipment']",
+  //hblupdateshipmentBtn: "//button[normalize-space(text())='Update Shipment']",
   draftSavedToast: (no) => `text=Draft ${no} saved to`,
   //poloption: "//div[normalize-space(text())='INNSA - Nhava Sheva']",
   //podoption: "//div[normalize-space(text())='USNYC - New York']",
@@ -33,6 +33,8 @@ export const mblLocators = {
   mblHeading: (no) => `role=heading[name="${no}"]`,
   mblDetailsText: (no) => `text=${no}View MBL details · Confirmed Delete Clone EditDetailsInvoiceHistory`,
   mblErrorMsg:'Element is not visible in MBL',
-  mblNoErrorMsg:'MBL number is not visible'
+  mblNoErrorMsg:'MBL number is not visible',
+  draftSavedToastAny: (prefix) => `text=/Draft ${prefix}\\d+ saved/`,
+  draftShipmentTab :"//button[contains(.,'Draft Shipments')]"
   
 }

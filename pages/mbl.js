@@ -51,6 +51,7 @@ class MBL extends BasePage {
 
     
     async createMblDraft() {
+        await this.pause();
         await this.waitAndClick(M.mblLink)
         await this.page.waitForTimeout(2500)
         await this.waitAndClick(M.createMblBtn)
@@ -60,24 +61,20 @@ class MBL extends BasePage {
         await this.pickDate(data.mbl.etd)
         await this.pickDate(data.mbl.eta)
         await this.waitAndClick(C.saveDraftBtn)
-        const toast = this.page.locator('text=/Draft NSACS\\d+ saved/').first()
-        await toast.waitFor({ state: 'visible', timeout: 15000 })
+        const prefix = data.mbl.numberPrefix
+        const toast = this.page(M.draftSavedToastAny(prefix)).first()
         const toastText = await toast.textContent()
-        const mblMatch = toastText.match(/NSACS\d+/)
+        console.log('Captured MBL draft number:', toastText)
+        const mblMatch = toastText.match(new RegExp(`${prefix}\\d+`))
         this.mblNo = mblMatch ? mblMatch[0] : data.mblNo
+        console.log('Captured MBL draft number:', this.mblNo)
         await this.waitAndClick(M.cancelDraftBtn)
     }
 
     // ---------- MBL: open first draft ----------
     async openDraftMbl() {
-        const tab = this.page.getByRole('tab', { name: 'Draft Shipments' })
-        await tab.waitFor({ state: 'visible', timeout: 20000 })
-        await tab.click()
+        await this.waitAndClick(M.draftShipmentTab)
         await this.waitAndClick(M.firstMblDraft)
-        // const firstDraft = this.page.locator('[role="tabpanel"]').locator('div.cursor-pointer, div[role="button"]').first()
-        // const draftCard = (await firstDraft.count()) > 0 ? firstDraft : this.page.locator(M.firstMblDraft).first()
-        // await draftCard.waitFor({ state: 'visible'})
-        // await draftCard.click()
         await this.page.waitForURL(/\/consol\//)
         this.consolUrl = await this.url()
         await this.waitAndClick(C.editBtn)
@@ -90,8 +87,7 @@ class MBL extends BasePage {
         await this.waitAndClick(M.addCostChargeBtn)
         await this.pickCostHeading()
         await this.waitAndFill(M.spinbuttonSecond, c.first)
-        await this.page.getByRole('combobox').filter({ hasText: 'Select Tax Mode' }).click()
-        await this.page.getByRole('option', { name: data.gst }).click()
+        await this.waitAndClick(C.gstdropdown(data.gst))
         await this.waitAndClick(M.updateDraftBtn)
         await this.waitAndClick(C.confirmBtn)
         await this.waitAndClick(M.confirmMblBtn)
