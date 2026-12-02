@@ -1,15 +1,22 @@
-import {test as base} from '@playwright/test'
-import Erp from '../pages/erp.js'
-import schedule from '../pages/schedule.js'
+import { test as base } from '@playwright/test'
+import Login from '../pages/login.js'
+import Mbl from '../pages/mbl.js'
+import Hbl from '../pages/hbl.js'
 
 const test = base.extend({
-  erp: async({page},use)=>{
-    await use(new Erp(page))
+
+  loginpage: async ({ page }, use) => {
+    await use(new Login(page))
   },
-  schedule:async({page},use)=>{
-    //await use(new schedule(page))
+
+  mbl: async ({ page }, use) => {
+    await use(new Mbl(page))
+  },
+
+  hbl: async ({ page }, use) => {
+    await use(new Hbl(page))
   }
 
-  // add relative pages like HBL, MBL and login
 })
+
 export default test

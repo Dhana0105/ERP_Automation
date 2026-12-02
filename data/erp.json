@@ -1,43 +1,50 @@
 {
-  "url": {
-    "login": "http://erp.ams.ai/login",
-    "consol": "http://erp.ams.ai/consol/6571f046-1f0d-4f88-8e21-48501da3d711"
-  },
-  "login": {
-    "email": "admin@system.com",
-    "password": "Admin@123"
-  },
-
   "gst": "GST not Applicable",
   "headingType": "Shipment",
-  "currency": { "usd": "USD", "inr": "INR" },
+  "currency": {
+    "usd": "USD",
+    "inr": "INR"
+  },
   "container": "Container",
   "hblhscode": "98162451",
-
   "mbl": {
     "shipmentType": "LCL Consol",
     "direction": "Export",
     "masterType": "AllMasters",
-    "carrier":"Evergreen",
+    "carrier": "Evergreen",
     "vessel": "Automate Vessel",
     "voyage": "Automate Voyage",
     "containerType": "40GP",
-    "etd": { "nextMonth": 1, "day": "15" },
-    "eta": { "nextMonth": 2, "day": "31", "nth": 1 },
-    "poloption":"INNSA - Nhava Sheva",
-    "podoption":"USNYC - New York",
+    "etd": {
+      "nextMonth": 1,
+      "day": "15"
+    },
+    "eta": {
+      "nextMonth": 2,
+      "day": "26"
+    },
+    "poloption": "INNSA - Nhava Sheva",
+    "podoption": "USNYC - New York",
     "numberPrefix": "NSACS"
   },
-
   "initialCosts": {
     "first": "45000",
-    "rows": { "2": "1246", "3": "5100", "4": "1715" }
+    "rows": {
+      "2": "1246",
+      "3": "5100",
+      "4": "1715"
+    }
   },
   "editCosts": {
     "first": "45000",
-    "rows": { "2": "1246", "3": "5100", "4": "1715", "5": "1400", "6": "20" }
+    "rows": {
+      "2": "1246",
+      "3": "5100",
+      "4": "1715",
+      "5": "1400",
+      "6": "20"
+    }
   },
-
   "hbl": {
     "shipmentType": "LCL - Less than Container",
     "mode": "Sea Export",
@@ -45,7 +52,7 @@
     "service": "Port to Port",
     "freightTerms": "Prepaid (PP)",
     "blType": "Forwarder BL",
-    "salesperson":"Bharani kumaR",
+    "salesperson": "Bharani kumaR",
     "packageType": "Cartons",
     "commodity": "Garments",
     "hsCode": "78123091",
@@ -55,11 +62,11 @@
     "weightPerPkg": "100",
     "noOfPkgs": "2"
   },
-
   "revenue": {
     "exchangeRate": "82.35",
     "first": "15",
-    "rows":{"2":"25"}
-    
+    "rows": {
+      "2": "25"
+    }
   }
 }

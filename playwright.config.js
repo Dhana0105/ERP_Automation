@@ -1,14 +1,21 @@
-import { defineConfig } from '@playwright/test'
+export const testDir = "tests"
+export const timeout = 180000
+export const retries = 0
+export const reporter = [
+	['html',{open:'on-failure'}],
+]
 
-export default defineConfig({
-  testDir: './tests',
-  timeout: 180000,
-  use: {
-    headless: false,
-    screenshot: 'only-on-failure',
-    trace: 'retain-on-failure',
-    viewport:{width: 1265, height: 585},
-  },
-  reporter: 'html',
-  
-})
+export const projects = [
+	{
+		name: `Chrome`,
+		use: {
+			browserName: `chromium`,
+			channel: `chrome`,
+			headless: false,
+			screenshot: `only-on-failure`,
+			video: `retain-on-failure`,
+			trace: `retain-on-failure`,
+            viewport:{width: 1265, height: 585},
+		}
+	 },
+]

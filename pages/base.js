@@ -1,4 +1,6 @@
 import { expect } from '@playwright/test'
+import { commonLocators as C} from '../pageobject/common_page.js'
+import { mblLocators as M } from '../pageobject/mbl_page.js'
 
 class BasePage {
   constructor(page) {
@@ -155,6 +157,29 @@ class BasePage {
 	async uploadFile(selector, document) {
 		await this.page.locator(selector).setInputFiles(document)
 	}
+	async pickCostHeading() {
+        await this.waitAndClick(C.costHeadingCombobox)
+        await this.waitAndClick(C.oceanFreight)
+    }
+    async selectOption(dropdown, optionName) {
+        await this.waitAndClick(dropdown)
+        await this.waitAndClick(C.option(optionName))
+    }
+	async pickDate(d) {
+        await this.waitAndClick(C.pickDateFirstBtn)
+        for (let i = 0; i < d.nextMonth; i++) {
+            await this.waitAndClick(C.nextMonthBtn)
+        }
+		await this.waitAndClick(C.dateCell(d.day))
+    }
+
+    async readNumber(selector, pattern) {
+        await this.isElementVisible(selector, M.mblErrorMessage)
+        const text = await this.page.locator(selector).first().textContent()
+        const match = text.match(pattern)
+        if (!match) throw new Error(`Could not parse number from toast text: ${text}`)
+        return match[0]
+    }
 	async handleSessionConflict(selector, selector1) {
 		const popup = await this.page.locator(selector)
 		const yesButton = await this.page.locator(selector1)
@@ -165,6 +190,7 @@ class BasePage {
 		else{
 			console.log("No session conflict")
 		}
+		
 	}
 }
 export default BasePage
