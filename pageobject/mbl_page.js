@@ -6,8 +6,6 @@ export const mblLocators = {
   // ---------- rows ----------
   firstMblConfirmed: '(//div[contains(@class,"relative overflow-hidden")])[1]',
   firstMblDraft: '(//div[contains(@class,"relative overflow-hidden")])[1]',
-  //cancelBtn: 'role=button[name="Cancel"]',
-
   // ---------- MBL form ----------
   consoleType: "//span[(text())='Select type']",
   consoleMode: "//span[(text())='Select mode']",

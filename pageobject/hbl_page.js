@@ -3,7 +3,6 @@ export const hblLocator =
   // ---------- navigation ----------
   hblLink: '//a[@title="HBL"]',
   draftShipmentsTab: '(//button[@role="tab"])[2]',
-  //firstHblConfirmed: "(//tr[contains(@class,'hover:bg-muted/30 transition-colors')])[1]",
   firstHblConfirmed: (no) => `(//td//div[normalize-space(.)="${no}"])[1]`,
   firstHblDraft: '//*[@id="root"]/div[2]/div/main/div/div[3]/div[1]/table/tbody/tr[1]',
   suggestionsListbox: 'role=listbox[name="Suggestions"]',
