@@ -34,3 +34,7 @@ test.describe('@ERP: MBL and HBL Management', () => {
     //})
   })
 })
+
+test.describe('@SRA: Schedule and Rate Added from Allmasters',  () =>{
+  
+})

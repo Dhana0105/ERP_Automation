@@ -1,9 +1,7 @@
 import BasePage from './base.js'
 import data from '../data/erp.json'
-import { commonLocators } from '../pageobject/common_page.js'
-import { hblLocator } from '../pageobject/hbl_page.js'
-const H = hblLocator
-const C = commonLocators
+import { commonLocators as C } from '../pageobject/common_page.js'
+import { hblLocator as H } from '../pageobject/hbl_page.js'
 
 class HBL extends BasePage {
     constructor(page) {

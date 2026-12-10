@@ -1,10 +1,10 @@
 import { expect } from '@playwright/test'
 
 class BasePage {
-  constructor(page) {
-    this.page = page
-  }
-  async open(url) {
+	constructor(page) {
+		this.page = page
+	}
+	async open(url) {
 		return await this.page.goto(url)
 	}
 	async title() {
@@ -28,7 +28,7 @@ class BasePage {
 	async waitAndClick(selector) {
 		return await this.page.locator(selector).nth(0).click()
 	}
-	async Click_getByText(selector){
+	async Click_getByText(selector) {
 		return await this.page.getByText(selector).click()
 	}
 	async waitAndHardClick(selector) {
@@ -39,7 +39,10 @@ class BasePage {
 	}
 	async keyPress(selector, key) {
 		return await this.page.press(selector, key)
-  }
+	}
+	async keyboardPress(key) {
+		return await this.page.keyboard.press(key)
+	}
 	async takeScreenShot() {
 		return expect(await this.page.screenshot()).toMatchSnapshot(
 			'MyScreenShot.png'
@@ -60,7 +63,7 @@ class BasePage {
 	}
 	async selectValueFromDropdown(selector, text) {
 		const dropdown = await this.page.locator(selector)
-		return await dropdown.selectOption({ value: text }) // value means value || label means visible text || index means index
+		return await dropdown.selectOption({ label: text }) // value means value || label means visible text || index means index
 	}
 	async verifyElementAttribute(selector, attribute, value) {
 		const textValue = await this.page.getAttribute(selector, attribute)
@@ -152,7 +155,8 @@ class BasePage {
 			await expect(this.page.locator(doc.validation)).toBeVisible()
 		}
 	}
-	async uploadFile(selector, document) {
+	async uploadFile(selector, document) {	
+		await this.page.waitForTimeout(2000)
 		await this.page.locator(selector).setInputFiles(document)
 	}
 	async handleSessionConflict(selector, selector1) {
@@ -162,8 +166,22 @@ class BasePage {
 			console.log("session conflict detected")
 			await yesButton.click()
 		}
-		else{
+		else {
 			console.log("No session conflict")
+		}
+	}
+	async userAlreadyLoggedIn(popupSelector, yesButtonSelector) {
+		const popup = this.page.locator(popupSelector)
+		const appeared = await popup
+			.waitFor({ state: 'visible', timeout: 5000 })
+			.then(() => true)
+			.catch(() => false)
+
+		if (appeared) {
+			await this.page.locator(yesButtonSelector).click()
+			await popup.waitFor({ state: 'hidden' })      // popup closes after Yes
+		} else {
+			console.log('Pop-up did not appear')
 		}
 	}
 }
