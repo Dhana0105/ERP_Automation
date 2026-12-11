@@ -4,7 +4,7 @@ import Mbl from '../pages/mbl.js'
 import Hbl from '../pages/hbl.js'
 import MblInvoice from '../pages/mblinvoice.js'
 import HblInvoice from '../pages/hblinvoice.js'
-
+import Purchase from '../pages/purchase.js'
 
 const test = base.extend({
 
@@ -26,6 +26,10 @@ const test = base.extend({
 
   hblinvoice: async ({ page }, use) => {
     await use(new HblInvoice(page))
+  },
+
+  purchasePage: async ({ page }, use) => {
+    await use(new Purchase(page))
   }
 })
 

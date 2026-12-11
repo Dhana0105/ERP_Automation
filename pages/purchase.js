@@ -1,336 +1,158 @@
-import { expect } from '@playwright/test'
-import { readFileSync } from 'node:fs'
-import BasePage from './base.js'
-import { commonLocators as C } from '../pageobject/common_page.js'
-import { hblLocator as H } from '../pageobject/hbl_page.js'
-import { hblInvoiceLocators as HI } from '../pageobject/hblinvoice_page.js'
-import { purchaseLocators as P } from '../pageobject/purchase_page.js'
-
-export const purchaseData = JSON.parse(
-  readFileSync(new URL('../data/purchase.json', import.meta.url), 'utf8')
-)
-const D = purchaseData
-
-const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100
+import { expect } from '@playwright/test';
+import BasePage from './base.js';
+import { purchaseLocators as P } from '../pageobject/purchase_page.js';
+import { commonLocators as C } from '../pageobject/common_page.js';
 
 class Purchase extends BasePage {
   constructor(page) {
-    super(page)
-    this.d = D
-    this.invoiceNumber = `${D.invoice.numberPrefix}${Date.now()}`
-    this.mblNo = ''
-    this.hblNo = ''
+    super(page);
+    this.invoiceNumber = null;
   }
 
-  // =====================================================================
-  // helpers
-  // =====================================================================
-  fmt(n) {
-    const { symbol, locale } = D.format
-    const value = round2(n)
-    const text = `${symbol}${Math.abs(value).toLocaleString(locale, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`
-    return value < 0 ? `-${text}` : text
+//-----------Navigation---------------
+  async navigateToPurchases() {
+    await this.waitAndClick(P.purchasesLink);
+    await expect(this.page.getByRole('button', { name: 'Create Purchase Invoice' })).toBeVisible();
   }
 
-  async pickOption(trigger, optionName) {
-    await trigger.click()
-    await this.page.getByRole('option', { name: optionName, exact: true }).click()
+  async openCreatePurchaseInvoice() {
+    await this.waitAndClick(P.createPurchaseInvoiceBtn);
+    await expect(this.page.locator(P.purchaseInvoiceForm)).toBeVisible();
+  }
+//-----------Vendor / Source---------------
+  async selectVendor(vendorName) {
+    await this.page.locator(P.vendorCombobox).click();
+    const option = this.page.getByRole('option', { name: new RegExp(vendorName, 'i') });
+    await expect(option).toBeVisible();
+    await option.click();
   }
 
-  // =====================================================================
-  // expected-value calculators (driven by purchase.json)
-  // =====================================================================
-  calcMblEstimate() {
-    return round2(
-      D.mblCosts.reduce((s, c) => s + Number(c.amount) * Number(c.exchangeRate) * Number(c.qty || 1), 0)
-    )
+  async selectSource(mblNumber) {
+    await this.page.locator(P.sourceCombobox).click();
+    await this.page.locator(P.sourceSearchInput).fill(mblNumber);
+    await this.page.getByRole('listbox', { name: 'Suggestions' }).click();
   }
 
-  calcHblSell() {
-    return round2(
-      D.hblRevenueCharges.reduce((s, c) => s + Number(c.amount) * Number(c.qty) * Number(c.exchangeRate), 0)
-    )
+  async verifyReferenceBlock(expectedText, mblNumber) {
+    const text = expectedText.replace('{{MBL}}', mblNumber);
+    await expect(this.page.locator(P.purchaseInvoiceForm)).toContainText(text);
   }
 
-  calcInvoice() {
-    let subtotal = 0
-    const gstByRate = new Map()
-    for (const line of D.invoice.costLines) {
-      const total = Number(line.qty) * Number(line.amount)
-      subtotal += total
-      if (line.gstRate) {
-        gstByRate.set(line.gstRate, (gstByRate.get(line.gstRate) || 0) + (total * line.gstRate) / 100)
-      }
+  async verifyCurrency(currency) {
+    await expect(this.page.locator(P.purchaseInvoiceForm)).toContainText(currency);
+  }
+//-----------Invoice number---------------
+  async fillInvoiceNumber(invoiceNumber) {
+    this.invoiceNumber = invoiceNumber;
+    const input = this.page.getByRole('textbox', { name: 'Invoice number *' });
+    await input.click();
+    await input.fill(invoiceNumber);
+  }
+//-----------Cost line table---------------
+  async addCostLine(index, charge) {
+    const rows = this.page.locator(P.costLineRows);
+
+    if (index > 0) {
+      await this.page.getByRole('button', { name: 'Add Cost Line' }).click();
     }
-    const gst = round2([...gstByRate.values()].reduce((a, b) => a + b, 0))
-    const total = round2(subtotal + gst)
-    const { apply, ratePercent } = D.invoice.tds
-    // TDS is calculated on the total including GST
-    const tds = apply ? round2((total * ratePercent) / 100) : 0
-    return { subtotal: round2(subtotal), gstByRate, gst, total, tds, payable: round2(total - tds) }
+    await expect(rows).toHaveCount(index + 1);
+    const row = rows.nth(index);
+
+    // Column 0 — "Add Under"
+    await row.locator('td').nth(0).getByRole('combobox').click();
+    await this.page.getByRole('option', { name: charge.addUnder, exact: true }).click();
+
+    // Column 1 — Cost Heading (searchable)
+    await row.locator('td').nth(1).getByRole('combobox').click();
+    await this.page.locator(P.costHeadingSearch).fill(charge.search);
+    const headingOption = this.page.getByRole('option', { name: charge.heading }).first();
+    await expect(headingOption).toBeVisible();
+    await headingOption.click();
+
+    // Column 3 — Unit
+    await row.locator('td').nth(3).getByRole('combobox').click();
+    await this.page.getByRole('option', { name: charge.unit, exact: true }).click();
+
+    // Column 4 — Quantity
+    const quantity = row.locator('td').nth(4).getByRole('spinbutton');
+    await quantity.fill(charge.qty);
+    await expect.soft(quantity).toHaveValue(charge.qty);
+
+    // Column 7 — Amount
+    await row.locator('td').nth(7).getByRole('spinbutton').fill(String(charge.amount));
+
+    // Column 9 — Tax mode
+    await row.locator('td').nth(9).getByRole('combobox').click();
+    await this.page.getByRole('option', { name: charge.taxMode, exact: true }).click();
   }
 
-  /** Commercial totals before and after the vendor invoice is posted. */
-  calcCommercial() {
-    const inv = this.calcInvoice()
-    const buyEstimate = this.calcMblEstimate()
-    const sell = this.calcHblSell()
-    const invoiced = new Set(D.invoice.costLines.map((l) => l.heading))
-    const uninvoiced = D.mblCosts
-      .filter((c) => !invoiced.has(c.heading))
-      .reduce((s, c) => s + Number(c.amount) * Number(c.exchangeRate) * Number(c.qty || 1), 0)
-    const afterExcl = round2(inv.subtotal + uninvoiced)
-    const afterIncl = round2(inv.total + uninvoiced)
-    return {
-      before: { buy: buyEstimate, sell, profit: round2(sell - buyEstimate) },
-      after: {
-        buyExcl: afterExcl,
-        buyIncl: afterIncl,
-        sell,
-        profitExcl: round2(sell - afterExcl),
-        profitIncl: round2(sell - afterIncl),
-      },
-    }
-  }
-
-  // =====================================================================
-  // login
-  // =====================================================================
-  async login() {
-    await this.open(process.env.ERP_URL ?? D.baseUrl)
-    await this.waitAndFill(P.emailInput, process.env.ERP_EMAIL ?? D.login.email)
-    await this.waitAndFill(P.passwordInput, process.env.ERP_PASSWORD ?? D.login.password)
-    await this.waitAndClick(P.signInBtn)
-  }
-
-  // =====================================================================
-  // prerequisite: HBL draft -> add revenue -> confirm
-  // =====================================================================
-  async confirmHblWithRevenue(hblinvoice) {
-    await this.page.locator(C.saveDraftBtn).click()
-    const notification = this.page.locator(H.hblNotification).first()
-    await notification.waitFor()
-    const toastText = await notification.textContent()
-    const match = toastText?.match(HI.hblNumberRegex)
-    if (!match) throw new Error(`HBL number not found in toast: "${toastText}"`)
-    this.hblNo = match[0]
-    hblinvoice.hblNo = this.hblNo
-
-    await this.page.locator(H.draftShipmentsTab).click()
-    const draftRow = this.page.locator(HI.draftHblRow(this.hblNo)).first()
-    await expect(draftRow).toBeVisible()
-    await draftRow.click()
-    await this.page.waitForURL(HI.shipmentUrlRegex)
-    await this.page.locator(C.editBtn).click()
-    await this.page.locator(HI.sellTab).click()
-    await hblinvoice.addCharges(
-      HI.addRevenueChargeBtn,
-      D.hblRevenueCharges,
-      HI.activeTabRows,
-      D.gst.notApplicable
-    )
-    await this.verifyHblRevenueQuantities()
-
-    await this.page.locator(H.hblupdateDraftBtn).click()
-    await this.page.locator(C.editBtn).click()
-    await this.page.locator(C.confirmBtn).click()
-    await this.page.locator(H.confirmHblBtn).click()
-    await expect(this.page.locator(HI.invoiceTab)).toBeVisible({ timeout: D.timeouts.hblConfirm })
-  }
-
-  async verifyHblRevenueQuantities() {
-    for (const [index, charge] of D.hblRevenueCharges.entries()) {
-      const quantity = this.page
-        .locator(HI.activeTabRows)
-        .nth(index)
-        .locator('td')
-        .nth(P.hblRevenueQtyColumn)
-        .locator('input')
-      const expected = charge.unit === 'CBM' ? Number(charge.qty).toFixed(3) : String(charge.qty)
-      await expect.soft(quantity).toHaveValue(expected)
+  async addCostLines(costLines) {
+    for (let i = 0; i < costLines.length; i++) {
+      await this.addCostLine(i, costLines[i]);
     }
   }
-
-  async verifyGrandTotal(excl, incl = excl) {
-    await expect.soft(this.page.locator(P.group)).toContainText(P.text.grandTotal(this.fmt(excl), this.fmt(incl)))
+  async verifyTotalsBeforeTds(expectedText) {
+    await expect(this.page.locator(P.totalsContainer)).toBeVisible();
+    await expect(this.page.locator(P.purchaseInvoiceForm)).toContainText(expectedText);
   }
 
-  // =====================================================================
-  // purchase invoice creation
-  // =====================================================================
-  async openCreateInvoice() {
-    await this.waitAndClick(P.purchasesLink)
-    await this.waitAndClick(P.createInvoiceBtn)
+  async toggleTds() {
+    await this.page.getByRole('checkbox', { name: 'TDS' }).click();
   }
 
-  async selectVendor() {
-    await this.waitAndClick(P.vendorCombobox)
-    const vendor = this.page.locator(P.option).filter({ hasText: D.invoice.vendor }).first()
-    await expect(vendor).toBeVisible()
-    await vendor.click()
+  async verifyTotalsAfterTds(expectedText) {
+    await expect(this.page.locator(P.purchaseInvoiceForm)).toContainText(expectedText);
+  }
+//-----------Attachment---------------
+  async uploadInvoiceAttachment(filePath) {
+    await this.page.getByRole('button', { name: 'Invoice Attachment' }).click();
+    await this.page.locator(P.fileInput).setInputFiles(filePath);
   }
 
-  async selectSource(mblNo) {
-    this.mblNo = mblNo
-    await this.waitAndClick(P.sourceCombobox)
-    await this.waitAndFill(P.sourceSearchInput, mblNo)
-    await this.waitAndClick(H.suggestionsListbox)
+  async verifyAttachmentBlock(expectedText, fileName) {
+    const text = expectedText.replace('{{FILE}}', fileName);
+    await expect(this.page.locator(P.purchaseInvoiceForm)).toContainText(text);
   }
 
-  async verifySourceDetails() {
-    const form = this.page.locator(P.invoiceForm)
-    for (const text of D.invoice.sourceDetailsContain) {
-      await expect.soft(form).toContainText(text.replace('{mblNo}', this.mblNo))
-    }
-    await expect(form).toContainText(D.invoice.currency)
-  }
-
-  async fillInvoiceNumber() {
-    await this.waitAndClick(P.invoiceNumberInput)
-    await this.waitAndFill(P.invoiceNumberInput, this.invoiceNumber)
-  }
-
-  async addCostLine(index, line) {
-    const col = P.costLineColumns
-    const rows = this.page.locator(P.costLineRows)
-    if (index > 0) await this.waitAndClick(P.addCostLineBtn)
-    await expect(rows).toHaveCount(index + 1)
-    const row = rows.nth(index)
-    const cell = (i) => row.locator('td').nth(i)
-
-    await this.pickOption(cell(col.addUnder).getByRole('combobox'), line.addUnder)
-
-    await cell(col.heading).getByRole('combobox').click()
-    await this.waitAndFill(C.costHeadingSearch, line.search ?? line.heading)
-    const headingOption = this.page.getByRole('option', { name: line.heading }).first()
-    await expect(headingOption).toBeVisible()
-    await headingOption.click()
-
-    await this.pickOption(cell(col.unit).getByRole('combobox'), line.unit)
-
-    const qty = cell(col.qty).getByRole('spinbutton')
-    await qty.fill(String(line.qty))
-    await expect.soft(qty).toHaveValue(String(line.qty))
-
-    await cell(col.amount).getByRole('spinbutton').fill(String(line.amount))
-    await this.pickOption(cell(col.taxMode).getByRole('combobox'), line.taxMode)
-  }
-
-  async addAllCostLines() {
-    for (const [i, line] of D.invoice.costLines.entries()) {
-      await this.addCostLine(i, line)
-    }
-  }
-
-  async verifyInvoiceTotals({ tdsApplied = false } = {}) {
-    const t = this.calcInvoice()
-    const form = this.page.locator(P.invoiceForm)
-    await expect(this.page.locator(P.invoiceTotalsPanel)).toBeVisible()
-    await expect.soft(form).toContainText(P.text.subtotal(this.fmt(t.subtotal)))
-    for (const [rate, gstAmt] of t.gstByRate) {
-      const half = this.fmt(gstAmt / 2)
-      await expect.soft(form).toContainText(P.text.cgst(rate / 2, half))
-      await expect.soft(form).toContainText(P.text.sgst(rate / 2, half))
-    }
-    if (tdsApplied) {
-      await expect.soft(form).toContainText(P.text.tds(D.invoice.tds.ratePercent, `-${this.fmt(t.tds)}`))
-      await expect.soft(form).toContainText(P.text.total(this.fmt(t.payable)))
-    } else {
-      await expect.soft(form).toContainText(P.text.total(this.fmt(t.total)))
-    }
-  }
-
-  async applyTds() {
-    if (!D.invoice.tds.apply) return
-    await this.waitAndClick(P.tdsCheckbox)
-    await this.verifyInvoiceTotals({ tdsApplied: true })
-  }
-
-  async attachInvoiceFile() {
-    await this.waitAndClick(P.attachmentBtn)
-    await this.uploadFile(P.fileInput, D.invoice.attachmentFile)
-    await expect(this.page.locator(P.invoiceForm)).toContainText(D.invoice.attachmentFile)
-  }
 
   async submitInvoice() {
-    await this.waitAndClick(P.createInvoiceBtn)
+    await this.page.getByRole('button', { name: 'Create Purchase Invoice' }).click();
   }
 
-  // =====================================================================
-  // post-invoice verification
-  // =====================================================================
-  async openMbl(mblNo) {
-    await this.waitAndClick(P.mblLink)
-    await this.waitAndClick(P.mblSearchInput)
-    await this.waitAndFill(P.mblSearchInput, mblNo)
-    await this.page.locator(P.option).filter({ hasText: mblNo }).first().click()
-    await expect(this.page.locator(P.buyTabPanel(D.mblCosts.length))).toBeVisible()
+
+  async searchInvoice(invoiceNumber) {
+    await this.navigateToPurchases();
+    const search = this.page.getByRole('textbox', { name: 'Search by invoice number' });
+    await search.click();
+    await search.fill(invoiceNumber.toLowerCase());
   }
 
-  async verifyCommercialTotals({ buyExcl, buyIncl, sellExcl, sellIncl, profitExcl, profitIncl }, assertion = expect.soft) {
-    const form = this.page.locator(P.form)
-    await assertion(form).toContainText(P.text.totalBuy(this.fmt(buyExcl), this.fmt(buyIncl)))
-    await assertion(form).toContainText(P.text.totalSell(this.fmt(sellExcl), this.fmt(sellIncl)))
-    await assertion(form).toContainText(P.text.profit(this.fmt(profitExcl), this.fmt(profitIncl)))
-  }
-
-  /** Totals using only MBL estimates (before the vendor invoice exists). */
-  async verifyEstimateTotals() {
-    const { before } = this.calcCommercial()
-    await this.verifyCommercialTotals({
-      buyExcl: before.buy, buyIncl: before.buy,
-      sellExcl: before.sell, sellIncl: before.sell,
-      profitExcl: before.profit, profitIncl: before.profit,
-    })
-  }
-
-  /** Totals after the vendor invoice replaced the matching estimates with actuals. */
-  async verifyActualTotals() {
-    const { after } = this.calcCommercial()
-    await this.verifyCommercialTotals({
-      buyExcl: after.buyExcl, buyIncl: after.buyIncl,
-      sellExcl: after.sell, sellIncl: after.sell,
-      profitExcl: after.profitExcl, profitIncl: after.profitIncl,
-    })
-  }
-
-  async verifyBuyReconciliation() {
-    const panel = this.page.locator(P.buyTabPanel(D.mblCosts.length))
-    await expect(panel).toContainText(this.invoiceNumber)
-    await expect(panel).toContainText(D.invoice.vendor)
-    for (const line of D.invoice.costLines) {
-      await expect.soft(panel).toContainText(line.heading)
-      await expect.soft(panel).toContainText(this.fmt(Number(line.qty) * Number(line.amount)))
-    }
-  }
-
-  async verifyHblBuyFromMbl() {
-    await this.waitAndClick(P.hblButton(this.hblNo))
-    const group = this.page.locator(P.buyTabPanel(D.mblCosts.length)).locator(P.group)
-    await expect(group).toContainText(P.text.fromMbl)
-    for (const cost of D.mblCosts) {
-      await expect.soft(group).toContainText(cost.heading)
-    }
-    await this.verifyEstimateTotals()
-  }
-
-  // =====================================================================
-  // purchase list
-  // =====================================================================
-  async openInvoiceFromList() {
-    await this.waitAndClick(P.purchasesLink)
-    await this.waitAndClick(P.invoiceSearchInput)
-    await this.waitAndFill(P.invoiceSearchInput, this.invoiceNumber.toLowerCase())
-    await this.waitAndClick(P.invoiceRow(this.invoiceNumber, D.invoice.vendor))
+  async openInvoiceRow(invoiceNo, vendorName) {
+    await this.page.getByRole('row', { name: `${invoiceNo} ${vendorName}` }).click();
   }
 
   async editAndSaveInvoice() {
-    await this.waitAndClick(C.editBtn)
-    await this.waitAndClick(P.saveChangesBtn)
+    await this.page.getByRole('button', { name: 'Edit' }).click();
+    await this.page.getByRole('button', { name: 'Save Changes' }).click();
+  }
+
+
+  async openMblFromSearch(mblNumber) {
+    await this.waitAndClick(P.mblLink);
+    await this.page.getByRole('textbox', { name: 'Search shipment, consol, MBL' }).click();
+    await this.page.getByRole('textbox', { name: 'Search shipment, consol, MBL' }).fill(mblNumber);
+    await this.page.getByRole('option', { name: new RegExp(mblNumber) }).click();
+    await expect(this.page.getByRole('tabpanel', { name: 'Buy / Cost (6)' })).toBeVisible();
+  }
+
+  async verifyMblCommercial(expectedText) {
+    await expect(this.page.locator(P.mblForm)).toContainText(expectedText);
+  }
+
+  async verifyMblVendorActualBlock(expectedText) {
+    const text = expectedText.replace(/\{\{INVOICE\}\}/g, this.invoiceNumber);
+    await expect(this.page.getByRole('tabpanel', { name: 'Buy / Cost (6)' })).toContainText(text);
   }
 }
 
-export default Purchase
+export default Purchase;

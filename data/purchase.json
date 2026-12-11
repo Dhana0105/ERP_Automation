@@ -1,56 +1,27 @@
 {
-  "baseUrl": "http://erp.ams.ai/login",
-  "login": {
-    "email": "admin@system.com",
-    "password": "Admin@123"
-  },
-  "viewport": { "width": 1265, "height": 585 },
-  "timeouts": {
-    "test": 300000,
-    "hblConfirm": 15000
-  },
-  "format": { "symbol": "₹", "locale": "en-US" },
-  "gst": { "notApplicable": "GST not Applicable" },
-
-  "mblCosts": [
-    { "heading": "Origin Handling",     "search": "origin Handling", "unit": "Container", "qty": "1", "currency": "INR", "exchangeRate": "1", "amount": "45000" },
-    { "heading": "Origin DOC Fee",      "search": "origin",          "unit": "Shipment",  "qty": "1", "currency": "INR", "exchangeRate": "1", "amount": "1246" },
-    { "heading": "Ocean Freight",       "search": "ocea",            "unit": "Container", "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "5100" },
-    { "heading": "DDC",                 "search": "ddc",             "unit": "Container", "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "1265" },
-    { "heading": "Destination Handling","search": "destin",          "unit": "Container", "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "1400" },
-    { "heading": "DCFS Doc Charge",     "search": "dcf",             "unit": "Shipment",  "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "20" }
-  ],
-
-  "hblRevenueCharges": [
-    { "heading": "Origin Handling",      "unit": "CBM",      "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "260",  "pp/cc": "PP" },
-    { "heading": "Origin DOC Fee",       "unit": "Shipment", "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "15",   "pp/cc": "PP" },
-    { "heading": "DDC",                  "unit": "CBM",      "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "28.1", "pp/cc": "PP" },
-    { "heading": "Booking Fee",          "unit": "Shipment", "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "25",   "pp/cc": "CC" },
-    { "heading": "Destination Handling", "unit": "CBM",      "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "364",  "pp/cc": "CC" },
-    { "heading": "Ocean Freight",        "unit": "Shipment", "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "113",  "pp/cc": "CC" },
-    { "heading": "AMS",                  "unit": "BL",       "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "25",   "pp/cc": "CC" }
-  ],
-
-  "invoice": {
-    "numberPrefix": "Invoice:",
+  "purchaseInvoice": {
     "vendor": "abc us limited",
-    "currency": "INR",
-    "attachmentFile": "ie.pdf",
-    "tds": { "apply": true, "ratePercent": 2 },
-    "sourceDetailsContain": [
-      "{mblNo}",
-      "INNSA - Nhava Sheva",
-      "USNYC - New York",
-      "Evergreen"
-    ],
-    "costLines": [
-      { "addUnder": "Origin Handling",      "search": "origin Handling",      "heading": "Origin Handling",      "unit": "CBM",      "qty": "10", "amount": "160", "taxMode": "GST not Applicable", "gstRate": 0 },
-      { "addUnder": "Origin DOC Fee",       "search": "origin DOC Fee",       "heading": "Origin DOC Fee",       "unit": "Shipment", "qty": "1",  "amount": "80",  "taxMode": "GST not Applicable", "gstRate": 0 },
-      { "addUnder": "Ocean Freight",        "search": "ocean Freight",        "heading": "Ocean Freight",        "unit": "CBM",      "qty": "10", "amount": "120", "taxMode": "GST not Applicable", "gstRate": 0 },
-      { "addUnder": "Destination Handling", "search": "destination Handling", "heading": "Destination Handling", "unit": "CBM",      "qty": "10", "amount": "180", "taxMode": "GST not Applicable", "gstRate": 0 },
-      { "addUnder": "DDC",                  "search": "ddc",                  "heading": "DDC",                  "unit": "Shipment", "qty": "1",  "amount": "60",  "taxMode": "GST not Applicable", "gstRate": 0 },
-      { "addUnder": "Direct",               "search": "trucking Cost",        "heading": "Trucking Cost",        "unit": "Shipment", "qty": "1",  "amount": "130", "taxMode": "CGST + SGST 5%",     "gstRate": 5 },
-      { "addUnder": "Direct",               "search": "ows",                  "heading": "OWS",                  "unit": "CBM",      "qty": "10", "amount": "20",  "taxMode": "GST not Applicable", "gstRate": 0 }
-    ]
+    "vendorRegex": "abc us limited",
+    "attachmentFile": "ie.pdf"
+  },
+  "costLines": [
+    { "addUnder": "Origin Handling",      "search": "origin Handling",     "heading": "Origin Handling",      "unit": "CBM",      "qty": "10", "amount": 160, "taxMode": "GST not Applicable" },
+    { "addUnder": "Origin DOC Fee",       "search": "origin DOC Fee",      "heading": "Origin DOC Fee",       "unit": "Shipment", "qty": "1",  "amount": 80,  "taxMode": "GST not Applicable" },
+    { "addUnder": "Ocean Freight",        "search": "ocean Freight",       "heading": "Ocean Freight",        "unit": "CBM",      "qty": "10", "amount": 120, "taxMode": "GST not Applicable" },
+    { "addUnder": "Destination Handling", "search": "destination Handling", "heading": "Destination Handling", "unit": "CBM",      "qty": "10", "amount": 180, "taxMode": "GST not Applicable" },
+    { "addUnder": "DDC",                  "search": "ddc",                  "heading": "DDC",                  "unit": "Shipment", "qty": "1",  "amount": 60,  "taxMode": "GST not Applicable" },
+    { "addUnder": "Direct",               "search": "trucking Cost",        "heading": "Trucking Cost",        "unit": "Shipment", "qty": "1",  "amount": 130, "taxMode": "CGST + SGST 5%" },
+    { "addUnder": "Direct",               "search": "ows",                  "heading": "OWS",                  "unit": "CBM",      "qty": "10", "amount": 20,  "taxMode": "GST not Applicable" }
+  ],
+  "expected": {
+    "referenceBlock": "ReferencesOrder Number{{MBL}}Master Number—RoutePOR—POLINNSA - Nhava ShevaPODUSNYC - New YorkFinal destination—CargoContainer Number—Gross Volume10 CBMGross Weight100 KGPackages10Carrier & shippingShipping LineEvergreenVessel / Voyagepurchase vessel / purchase voyageSB No & Date—",
+    "currencyText": "INR",
+    "totalsBeforeTds": "TDSPayment of Contractors for Others[2%]Payment of Contractors for Others[2%]Subtotal: ₹5,070.00CGST (2.50%): ₹3.25SGST (2.50%): ₹3.25Total: ₹5,076.50",
+    "totalsAfterTds": "TDSPayment of Contractors for Others[2%]Payment of Contractors for Others[2%]Subtotal: ₹5,070.00CGST (2.50%): ₹3.25SGST (2.50%): ₹3.25TDS (2%): -₹101.53Total: ₹4,974.97",
+    "attachmentBlock": "Invoice detailsSelect the vendor and source for this purchase invoice.1 attachmentExtract Invoice using AI{{FILE}}RemoveInvoice attachment is required before saving.",
+    "mblCommercialAfterPurchase": "ConfirmedExportSea ExportEvergreenRouteINNSA - Nhava ShevaUSNYC - New Yorkpurchase vessel/ purchase voyageETD: 2027-01-14ETA: 2027-02-14Shipments1Packages10Weight100.000 KGVolume10.000 CBMContainer LoadCBM15%Weight0%CommercialTotal Buy (Cost)Excl: ₹5,090.00Incl: ₹5,096.50Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹616,644.19Incl: ₹616,637.69",
+    "mblVendorActualBlock": "Buy estimate vs vendor actualHover any buy row to highlight the matching estimate/actual line.Cost headingInvoice #Invoice VendorEstimateActualVarianceEffective incl. GSTOrigin Handling{{INVOICE}}abc us limited₹45,000.00₹1,600.00-₹43,400.00₹1,600.00Origin DOC Fee{{INVOICE}}abc us limited₹1,246.00₹80.00-₹1,166.00₹80.00Ocean Freight{{INVOICE}}abc us limited₹5,100.00₹1,200.00-₹3,900.00₹1,200.00DDC{{INVOICE}}abc us limited₹1,265.00₹60.00-₹1,205.00₹60.00Destination Handling{{INVOICE}}abc us limited₹1,400.00₹1,800.00₹400.00₹1,800.00DCFS Doc Charge——₹20.00——₹20.00Trucking Cost From place to place (actual only){{INVOICE}}abc us limited—₹130.00₹130.00₹136.50OWS (actual only){{INVOICE}}abc us limited—₹200.00₹200.00₹200.00Variance total (excl. GST)-₹48,941.00₹5,096.50Variance incl. GST-₹48,934.50",
+    "mblGrandTotalAfterPurchase": "Total Buy (Cost)Excl: ₹5,090.00Incl: ₹5,096.50Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹616,644.19Incl: ₹616,637.69",
+    "hblUnaffectedCostBlock": "Total Buy (Cost)Excl: ₹54,031.00Incl: ₹54,031.00Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹567,703.19Incl: ₹567,703.19"
   }
 }
