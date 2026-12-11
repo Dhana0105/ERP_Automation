@@ -27,7 +27,7 @@ test.describe('@ADMIN: Rate Management', () => {
     })
   });
 })
-test.describe.only('@Customer: Customer Portal', ()=>{
+test.describe('@Customer: Customer Portal', ()=>{
    test.beforeEach(async ({ login }) => {
       await test.step('Logged in as Customer', async () => {
         await login.openApp()
