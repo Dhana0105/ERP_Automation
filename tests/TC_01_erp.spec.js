@@ -2,8 +2,8 @@ import test from '../fixtures/fixture.js'
 
 test.describe('@ERP: MBL and HBL Management', () => {
     //Login before each test
-    test.beforeEach('Login', async ({ loginpage }) => {
-        await loginpage.login()
+    test.beforeEach('Login', async ({ login }) => {
+        await login.login()
     })
     // Normal HBL and MBL Flow
     test('@ERP_Flow: Create MBL, confirm, create HBL, confirm and attach to MBL',

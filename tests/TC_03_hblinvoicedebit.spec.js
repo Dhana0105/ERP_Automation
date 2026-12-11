@@ -4,8 +4,8 @@ import { mblLocators as M } from '../pageobject/mbl_page.js'
 
 test.describe('@ERP: HBL Invoice and Debit Note', () => {
 
-    test.beforeEach('Login', async ({ loginpage }) => {
-        await loginpage.login()
+    test.beforeEach('Login', async ({ login }) => {
+        await login.login()
     })
 
     test('@ERP_HBL_Invoice_Debit: Create MBL with Buy/Cost, create HBL with Sell/Revenue, attach, create invoice and debit note',

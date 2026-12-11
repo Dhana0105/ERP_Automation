@@ -6,7 +6,6 @@ import MblInvoice from '../pages/mblinvoice.js'
 import HblInvoice from '../pages/hblinvoice.js'
 import Schedule from '../pages/schedule.js'
 import Rate from '../pages/rate.js'
-import Login from '../pages/login.js'
 import AllmasterCustomer from "../pages/allmasterCustomer.js"
 
 const test = base.extend({
