@@ -1,12 +1,12 @@
 import { expect } from '@playwright/test'
-import { commonLocators as C} from '../pageobject/common_page.js'
+import { commonLocators as C } from '../pageobject/common_page.js'
 import { mblLocators as M } from '../pageobject/mbl_page.js'
 
 class BasePage {
-  constructor(page) {
-    this.page = page
-  }
-  async open(url) {
+	constructor(page) {
+		this.page = page
+	}
+	async open(url) {
 		return await this.page.goto(url)
 	}
 	async title() {
@@ -30,7 +30,7 @@ class BasePage {
 	async waitAndClick(selector) {
 		return await this.page.locator(selector).nth(0).click()
 	}
-	async Click_getByText(selector){
+	async Click_getByText(selector) {
 		return await this.page.getByText(selector).click()
 	}
 	async waitAndHardClick(selector) {
@@ -41,7 +41,10 @@ class BasePage {
 	}
 	async keyPress(selector, key) {
 		return await this.page.press(selector, key)
-  }
+	}
+	async keyboardPress(key) {
+		return await this.page.keyboard.press(key)
+	}
 	async takeScreenShot() {
 		return expect(await this.page.screenshot()).toMatchSnapshot(
 			'MyScreenShot.png'
@@ -62,7 +65,7 @@ class BasePage {
 	}
 	async selectValueFromDropdown(selector, text) {
 		const dropdown = await this.page.locator(selector)
-		return await dropdown.selectOption({ value: text }) // value means value || label means visible text || index means index
+		return await dropdown.selectOption({ label: text }) // value means value || label means visible text || index means index
 	}
 	async verifyElementAttribute(selector, attribute, value) {
 		const textValue = await this.page.getAttribute(selector, attribute)
@@ -155,80 +158,81 @@ class BasePage {
 		}
 	}
 	async uploadFile(selector, document) {
+		await this.page.waitForTimeout(2000)
 		await this.page.locator(selector).setInputFiles(document)
 	}
-	
-		async rowSelectOption(row, dropdown, optionName) {
+
+	async rowSelectOption(row, dropdown, optionName) {
 		await this.rowClick(row, dropdown)
 		await this.waitAndClick(C.option(optionName))
 	}
-    	async rowClick(row, selector, index = 0) {
+	async rowClick(row, selector, index = 0) {
 		return await row.locator(selector).nth(index).click()
 	}
 	async rowFill(row, selector, text, index = 0) {
 		return await row.locator(selector).nth(index).fill(text)
 	}
 	async pickCostHeading(heading = 'Ocean Freight') {
-    await this.page.locator(C.costHeadingEmpty).first().click()
-    await this.waitAndFill(C.costHeadingSearch, heading)
-    await this.waitAndClick(C.costHeadingOption(heading))
-}
-    async selectOption(dropdown, optionName) {
-        await this.waitAndClick(dropdown)
-        await this.waitAndClick(C.option(optionName))
-        await expect(this.page.getByRole('listbox')).toBeHidden()
-    }
+		await this.page.locator(C.costHeadingEmpty).first().click()
+		await this.waitAndFill(C.costHeadingSearch, heading)
+		await this.waitAndClick(C.costHeadingOption(heading))
+	}
+	async selectOption(dropdown, optionName) {
+		await this.waitAndClick(dropdown)
+		await this.waitAndClick(C.option(optionName))
+		await expect(this.page.getByRole('listbox')).toBeHidden()
+	}
 
-    async addCharges(addBtnLocator, charges, rowsLocator, defaultGst) {
-        for (const [i, charge] of charges.entries()) {
-            await this.waitAndClick(addBtnLocator)
+	async addCharges(addBtnLocator, charges, rowsLocator, defaultGst) {
+		for (const [i, charge] of charges.entries()) {
+			await this.waitAndClick(addBtnLocator)
 
-            const row = this.page.locator(rowsLocator).nth(i)
+			const row = this.page.locator(rowsLocator).nth(i)
 
-            await row.locator('td').nth(0).getByRole('combobox').click()
-            await this.waitAndFill(C.costHeadingSearch, charge.heading)
-            await this.waitAndClick(C.costHeadingOption(charge.heading))
+			await row.locator('td').nth(0).getByRole('combobox').click()
+			await this.waitAndFill(C.costHeadingSearch, charge.heading)
+			await this.waitAndClick(C.costHeadingOption(charge.heading))
 
-            if (charge.unit) {
-                await row.locator('td').nth(2).locator('button[role="combobox"]').click()
-                await this.page.getByRole('option', { name: charge.unit, exact: true }).click()
-            }
+			if (charge.unit) {
+				await row.locator('td').nth(2).locator('button[role="combobox"]').click()
+				await this.page.getByRole('option', { name: charge.unit, exact: true }).click()
+			}
 
-            if (charge.currency) {
-                await row.locator('td').nth(4).locator('button[role="combobox"]').click()
-                await this.page.getByRole('option', { name: charge.currency, exact: true }).click()
-            }
+			if (charge.currency) {
+				await row.locator('td').nth(4).locator('button[role="combobox"]').click()
+				await this.page.getByRole('option', { name: charge.currency, exact: true }).click()
+			}
 
-            if (charge.exchangeRate) {
-                await row.locator('td').nth(5).getByRole('spinbutton').fill(String(charge.exchangeRate))
-            }
+			if (charge.exchangeRate) {
+				await row.locator('td').nth(5).getByRole('spinbutton').fill(String(charge.exchangeRate))
+			}
 
-            await row.locator('td').nth(6).getByRole('spinbutton').fill(String(charge.amount))
+			await row.locator('td').nth(6).getByRole('spinbutton').fill(String(charge.amount))
 
-            await row.locator('td').nth(8).locator('button[role="combobox"]').click()
-            await this.page.getByRole('option', { name: charge.taxMode || defaultGst, exact: true }).click()
+			await row.locator('td').nth(8).locator('button[role="combobox"]').click()
+			await this.page.getByRole('option', { name: charge.taxMode || defaultGst, exact: true }).click()
 
-            if (charge['pp/cc']) {
-                await row.locator('td').nth(16).locator('button[role="combobox"]').click()
-                await this.page.getByRole('option', { name: charge['pp/cc'], exact: true }).click()
-            }
-        }
-    }
+			if (charge['pp/cc']) {
+				await row.locator('td').nth(16).locator('button[role="combobox"]').click()
+				await this.page.getByRole('option', { name: charge['pp/cc'], exact: true }).click()
+			}
+		}
+	}
 	async pickDate(d) {
-        await this.waitAndClick(C.pickDateFirstBtn)
-        for (let i = 0; i < d.nextMonth; i++) {
-            await this.waitAndClick(C.nextMonthBtn)
-        }
+		await this.waitAndClick(C.pickDateFirstBtn)
+		for (let i = 0; i < d.nextMonth; i++) {
+			await this.waitAndClick(C.nextMonthBtn)
+		}
 		await this.waitAndClick(C.dateCell(d.day))
-    }
+	}
 
-    async readNumber(selector, pattern) {
-        await this.isElementVisible(selector, M.mblErrorMessage)
-        const text = await this.page.locator(selector).first().textContent()
-        const match = text.match(pattern)
-        if (!match) throw new Error(`Could not parse number from toast text: ${text}`)
-        return match[0]
-    }
+	async readNumber(selector, pattern) {
+		await this.isElementVisible(selector, M.mblErrorMessage)
+		const text = await this.page.locator(selector).first().textContent()
+		const match = text.match(pattern)
+		if (!match) throw new Error(`Could not parse number from toast text: ${text}`)
+		return match[0]
+	}
 	async handleSessionConflict(selector, selector1) {
 		const popup = await this.page.locator(selector)
 		const yesButton = await this.page.locator(selector1)
@@ -236,10 +240,24 @@ class BasePage {
 			console.log("session conflict detected")
 			await yesButton.click()
 		}
-		else{
+		else {
 			console.log("No session conflict")
 		}
-		
+
+	}
+	async userAlreadyLoggedIn(popupSelector, yesButtonSelector) {
+		const popup = this.page.locator(popupSelector)
+		const appeared = await popup
+			.waitFor({ state: 'visible', timeout: 5000 })
+			.then(() => true)
+			.catch(() => false)
+
+		if (appeared) {
+			await this.page.locator(yesButtonSelector).click()
+			await popup.waitFor({ state: 'hidden' })      // popup closes after Yes
+		} else {
+			console.log('Pop-up did not appear')
+		}
 	}
 }
 export default BasePage
