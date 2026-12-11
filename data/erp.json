@@ -1,7 +1,7 @@
 {
   "gst": "GST not Applicable",
   "headingType": "Shipment",
-  "currency": {
+  "rowcurrency": {
     "usd": "USD",
     "inr": "INR"
   },
@@ -9,12 +9,18 @@
   "hblhscode": "98162451",
   "mbl": {
     "shipmentType": "LCL Consol",
+    "consoleType": "Direct Master",
     "direction": "Export",
+    "salesperson": "James Cameron",
     "masterType": "AllMasters",
     "carrier": "Evergreen",
     "vessel": "Automate Vessel",
     "voyage": "Automate Voyage",
     "containerType": "40GP",
+    "unit": "Container",
+    "qty": "1",
+    "mblcurrency": "INR",
+    "exchangeRate": "1",
     "etd": {
       "nextMonth": 1,
       "day": "15"
@@ -25,18 +31,38 @@
     },
     "poloption": "INNSA - Nhava Sheva",
     "podoption": "USNYC - New York",
-    "numberPrefix": "NSACS"
+    "numberPrefix": "NSACS",
+    "createdToast": "created",
+    "packageType": "Pallets",
+    "noOfPkgs": "10",
+    "grossWeight": "10",
+    "grossVolume": "10"
   },
-  "initialCosts": {
-    "first": "45000",
-    "rows": {
-      "2": "1246",
-      "3": "5100",
-      "4": "1715"
-    }
+  "initialCosts": [
+  {
+    "heading": "Ocean Freight",
+    "amount": "5100",
+    "unit": "Container",
+    "currency": "INR",
+    "exchangeRate": "1"
   },
+  {
+    "heading": "Destination Handling",
+    "amount": "1246",
+    "unit": "Container",
+    "currency": "USD",
+    "exchangeRate": "82.35"
+  },
+  {
+    "heading": "Origin Handling",
+    "amount": "1715",
+    "unit": "Container",
+    "currency": "INR",
+    "exchangeRate": "82.35"
+  }
+],
   "editCosts": {
-    "first": "45000",
+    "first": "14000",
     "rows": {
       "2": "1246",
       "3": "5100",
@@ -68,5 +94,45 @@
     "rows": {
       "2": "25"
     }
-  }
+  },
+  "costCharges": [
+    { "heading": "Ocean Freight",        "unit": "Shipment", "currency": "USD", "exchangeRate": "",      "amount": "1500" },
+    { "heading": "Destination Handling", "unit": "Container", "currency": "USD", "exchangeRate": "82.35", "amount": "750"  },
+    { "heading": "Origin Handling",      "unit": "Container", "currency": "INR", "exchangeRate": "1", "amount": "1200" },
+    { "heading": "DCFS Doc Charge",        "unit": "Shipment", "currency": "USD", "exchangeRate": "",      "amount": "150"  },
+    { "heading": "Origin DOC Fee",          "unit": "Shipment", "currency": "INR", "exchangeRate": "1",      "amount": "100"  },
+    { "heading": "AMS",                  "unit": "BL", "currency": "USD", "exchangeRate": "",      "amount": "50"   }
+  ],
+  "revenueCharges": [
+    { "heading": "Origin Handling",      "unit": "CBM", "currency": "INR", "exchangeRate": "82.35", "amount": "15", "pp/cc": "PP"   },
+    { "heading": "Origin DOC Fee",       "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "113", "pp/cc": "PP"   },
+    { "heading": "DDC",                  "unit": "CBM", "currency": "USD", "exchangeRate": "",      "amount": "28.1","pp/cc": "PP"  },
+    { "heading": "DCFS Doc Charge",       "unit": "Shipment", "currency": "USD", "exchangeRate": "",      "amount": "78", "pp/cc": "CC"   },
+    { "heading": "Destination Handling",  "unit": "CBM", "currency": "USD", "exchangeRate": "",      "amount": "82", "pp/cc": "CC"   },
+    { "heading": "Ocean Freight",        "unit": "Shipment", "currency": "USD", "exchangeRate": "",      "amount": "50", "pp/cc": "CC"   }
+  ],
+  "debitNote": {
+    "partyType": "Booking Party (EDI)",
+    "partyOptionIndex": 0
+  },
+  "PURCHASE_MBL_COSTS" : [
+  { "heading": "Origin Handling", "search": "origin Handling", "unit": "Container", "currency": "INR", "exchangeRate": "1", "amount": "45000" },
+  { "heading": "Origin DOC Fee", "search": "origin", "unit": "Shipment", "currency": "INR", "exchangeRate": "1", "amount": "1246" },
+  { "heading": "Ocean Freight", "search": "ocea", "unit": "Container", "currency": "USD", "exchangeRate": "1", "amount": "5100" },
+  { "heading": "DDC", "search": "ddc", "unit": "Container", "currency": "USD", "exchangeRate": "1", "amount": "1265" },
+  { "heading": "Destination Handling", "search": "destin", "unit": "Container", "currency": "USD", "exchangeRate": "1", "amount": "1400" },
+  { "heading": "DCFS Doc Charge", "search": "dcf", "unit": "Shipment", "currency": "USD", "exchangeRate": "1", "amount": "20" }
+],
+"PURCHASE_HBL_REVENUE_CHARGES" : [
+  { "heading": "Origin Handling", "unit": "CBM", "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "260", "pp/cc": "PP" },
+  { "heading": "Origin DOC Fee", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "15", "pp/cc": "PP" },
+  { "heading": "DDC", "unit": "CBM", "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "28.1", "pp/cc": "PP" },
+  { "heading": "Booking Fee", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount":"92.81", "pp/cc": "CC" },
+  { "heading": "Destination Handling", "unit":"CBM","qty":"10", "currency": "USD", "exchangeRate": "92.81", "amount": "364", "pp/cc": "CC" },
+  { "heading":"Ocean Freight", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "113", "pp/cc": "CC" },
+  { "heading": "AMS", "unit": "BL", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "25", "pp/cc": "CC" }
+]
+
+
+  
 }

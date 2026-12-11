@@ -1,0 +1,56 @@
+{
+  "baseUrl": "http://erp.ams.ai/login",
+  "login": {
+    "email": "admin@system.com",
+    "password": "Admin@123"
+  },
+  "viewport": { "width": 1265, "height": 585 },
+  "timeouts": {
+    "test": 300000,
+    "hblConfirm": 15000
+  },
+  "format": { "symbol": "₹", "locale": "en-US" },
+  "gst": { "notApplicable": "GST not Applicable" },
+
+  "mblCosts": [
+    { "heading": "Origin Handling",     "search": "origin Handling", "unit": "Container", "qty": "1", "currency": "INR", "exchangeRate": "1", "amount": "45000" },
+    { "heading": "Origin DOC Fee",      "search": "origin",          "unit": "Shipment",  "qty": "1", "currency": "INR", "exchangeRate": "1", "amount": "1246" },
+    { "heading": "Ocean Freight",       "search": "ocea",            "unit": "Container", "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "5100" },
+    { "heading": "DDC",                 "search": "ddc",             "unit": "Container", "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "1265" },
+    { "heading": "Destination Handling","search": "destin",          "unit": "Container", "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "1400" },
+    { "heading": "DCFS Doc Charge",     "search": "dcf",             "unit": "Shipment",  "qty": "1", "currency": "USD", "exchangeRate": "1", "amount": "20" }
+  ],
+
+  "hblRevenueCharges": [
+    { "heading": "Origin Handling",      "unit": "CBM",      "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "260",  "pp/cc": "PP" },
+    { "heading": "Origin DOC Fee",       "unit": "Shipment", "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "15",   "pp/cc": "PP" },
+    { "heading": "DDC",                  "unit": "CBM",      "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "28.1", "pp/cc": "PP" },
+    { "heading": "Booking Fee",          "unit": "Shipment", "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "25",   "pp/cc": "CC" },
+    { "heading": "Destination Handling", "unit": "CBM",      "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "364",  "pp/cc": "CC" },
+    { "heading": "Ocean Freight",        "unit": "Shipment", "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "113",  "pp/cc": "CC" },
+    { "heading": "AMS",                  "unit": "BL",       "qty": "1",  "currency": "USD", "exchangeRate": "92.81", "amount": "25",   "pp/cc": "CC" }
+  ],
+
+  "invoice": {
+    "numberPrefix": "Invoice:",
+    "vendor": "abc us limited",
+    "currency": "INR",
+    "attachmentFile": "ie.pdf",
+    "tds": { "apply": true, "ratePercent": 2 },
+    "sourceDetailsContain": [
+      "{mblNo}",
+      "INNSA - Nhava Sheva",
+      "USNYC - New York",
+      "Evergreen"
+    ],
+    "costLines": [
+      { "addUnder": "Origin Handling",      "search": "origin Handling",      "heading": "Origin Handling",      "unit": "CBM",      "qty": "10", "amount": "160", "taxMode": "GST not Applicable", "gstRate": 0 },
+      { "addUnder": "Origin DOC Fee",       "search": "origin DOC Fee",       "heading": "Origin DOC Fee",       "unit": "Shipment", "qty": "1",  "amount": "80",  "taxMode": "GST not Applicable", "gstRate": 0 },
+      { "addUnder": "Ocean Freight",        "search": "ocean Freight",        "heading": "Ocean Freight",        "unit": "CBM",      "qty": "10", "amount": "120", "taxMode": "GST not Applicable", "gstRate": 0 },
+      { "addUnder": "Destination Handling", "search": "destination Handling", "heading": "Destination Handling", "unit": "CBM",      "qty": "10", "amount": "180", "taxMode": "GST not Applicable", "gstRate": 0 },
+      { "addUnder": "DDC",                  "search": "ddc",                  "heading": "DDC",                  "unit": "Shipment", "qty": "1",  "amount": "60",  "taxMode": "GST not Applicable", "gstRate": 0 },
+      { "addUnder": "Direct",               "search": "trucking Cost",        "heading": "Trucking Cost",        "unit": "Shipment", "qty": "1",  "amount": "130", "taxMode": "CGST + SGST 5%",     "gstRate": 5 },
+      { "addUnder": "Direct",               "search": "ows",                  "heading": "OWS",                  "unit": "CBM",      "qty": "10", "amount": "20",  "taxMode": "GST not Applicable", "gstRate": 0 }
+    ]
+  }
+}

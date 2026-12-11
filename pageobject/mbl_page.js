@@ -15,11 +15,15 @@ export const mblLocators = {
   carrier: "//span[text()='Select carrier']",
   vesselInput: 'role=textbox[name="Enter vessel name"]',
   voyageInput: 'role=textbox[name="Voyage no."]',
+  unit:'//span[text()="Shipment"]',
+  currency:"//button[contains(.,'USD')]",
+  exchangeRate:'(//input[contains(@class,"flex w-full")])[1]',
   cancelDraftBtn: '//button[normalize-space(text())="Cancel"]',
   updateDraftBtn: '(//button[contains(@class,"inline-flex items-center")])[3]',
   draftSavedToast: (no) => `text=Draft ${no} saved to`,
   addCostChargeBtn: '//button[text()=" Charge"]',
   spinbuttonSecond: 'role=spinbutton >> nth=1',
+
   //------------------ confirm -------------------
 
   confirmMblBtn: '//button[normalize-space(text())="Confirm MBL"]',
@@ -31,5 +35,14 @@ export const mblLocators = {
   mblNoErrorMsg: 'MBL number is not visible',
   draftSavedToastAny: (prefix) => `text=/Draft ${prefix}\\d+ saved/`,
   draftShipmentTab: "//button[contains(.,'Draft Shipments')]",
-  firstDraftMblno: "(//span[contains(@class,'font-semibold text-foreground')])[1]"
+  firstDraftMblno: "(//span[contains(@class,'font-semibold text-foreground')])[1]",
+  spinbutton: (index) => `role=spinbutton >> nth=${index}`,
+
+    // ---------- cost rows (row-scoped) ----------
+  costRow: '//table[contains(@class,"w-full text-xs")]',
+  rowAmount:'//*[@id="purchase-invoice-form"]/div[2]/div/div[1]/table/tbody/tr/td[8]/input',                       
+  //rowUnit: './/span[text()="Shipment"]',              
+  rowCurrency: ".//button[contains(.,'USD')]",        
+  rowExchangeRate: './/input[contains(@class,"flex w-full")]',
+  rowUnit: '(//button[contains(@class,"flex w-full")])[1]',
 }

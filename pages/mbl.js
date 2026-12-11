@@ -46,23 +46,52 @@ class MBL extends BasePage {
         await expect(this.page.locator(M.firstDraftMblno)).toContainText(this.mblNo)
         await this.waitAndClick(M.firstMblDraft)
         await this.page.waitForURL(/\/consol\//)
-        //this.consolUrl = await this.url()
         await this.waitAndClick(C.editBtn)
         await this.isElementVisible(M.pageContainer, M.mblErrorMsg)
     }
 
     // ---------- MBL: initial cost charges ----------
-    async addInitialCostCharges() {
-        const c = data.initialCosts
-        await this.waitAndClick(M.addCostChargeBtn)
-        await this.pickCostHeading()
-        await this.waitAndFill(M.spinbuttonSecond, c.first)
-        await this.selectOption(C.gstdropdown, data.gst)
+    // async addInitialCostCharges() {
+    //     const c = data.initialCosts
+    //     await this.waitAndClick(M.addCostChargeBtn)
+    //     await this.pickCostHeading()
+    //     await this.waitAndFill(M.spinbuttonSecond, c.first)
+    //     await this.selectOption(M.unit,data.mbl.unit)
+    //     await this.selectOption(M.currency, data.mbl.currency)
+    //     await this.waitAndFill(M.exchangeRate, data.mbl.exchangeRate)
+    //     await this.selectOption(C.gstdropdown, data.gst)
+    //     await this.waitAndClick(M.updateDraftBtn)
+    //     await this.waitAndClick(C.confirmBtn)
+    //     await this.waitAndClick(M.confirmMblBtn)
+    // }
+
+        // ---------- MBL: initial cost charges ----------
+     async addInitialCostCharges() {
+        const costs = data.initialCosts
+
+        for (let i = 0; i < costs.length; i++) {
+            const c = costs[i]
+            await this.waitAndClick(M.addCostChargeBtn)
+            const row = this.page.locator(M.costRow).nth(i)
+            await this.pickCostHeading(c.heading)
+            await this.rowSelectOption(row, M.rowUnit, c.unit)
+            await this.rowSelectOption(row, M.rowCurrency, c.currency)
+            await this.rowFill(row, M.rowExchangeRate, c.exchangeRate)
+            await this.rowFill(row, M.rowAmount, c.amount)
+            await this.rowSelectOption(row, M.rowTax, data.gst)
+            // await this.selectOption(M.rowUnit, data.mbl.unit)
+            // await this.selectOption(M.rowCurrency, data.mbl.currency)
+            // await this.waitAndFill(M.rowExchangeRate, data.mbl.exchangeRate)
+            // await this.waitAndFill(M.rowAmount, c.amount)
+            // await this.selectOption(M.rowTax, data.gst)
+        
+        }
+
         await this.waitAndClick(M.updateDraftBtn)
         await this.waitAndClick(C.confirmBtn)
         await this.waitAndClick(M.confirmMblBtn)
     }
-
+        
     async viewConfirmedMbl() {
         await this.waitAndClick(M.mblLink)
         const firstMblCard = this.page.locator(M.firstMblConfirmed)

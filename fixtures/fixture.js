@@ -2,6 +2,9 @@ import { test as base } from '@playwright/test'
 import Login from '../pages/login.js'
 import Mbl from '../pages/mbl.js'
 import Hbl from '../pages/hbl.js'
+import MblInvoice from '../pages/mblinvoice.js'
+import HblInvoice from '../pages/hblinvoice.js'
+
 
 const test = base.extend({
 
@@ -15,8 +18,15 @@ const test = base.extend({
 
   hbl: async ({ page }, use) => {
     await use(new Hbl(page))
-  }
+  },
 
+  mblinvoice: async ({ page }, use) => {
+    await use(new MblInvoice(page))
+  },
+
+  hblinvoice: async ({ page }, use) => {
+    await use(new HblInvoice(page))
+  }
 })
 
 export default test

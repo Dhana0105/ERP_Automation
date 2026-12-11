@@ -157,13 +157,62 @@ class BasePage {
 	async uploadFile(selector, document) {
 		await this.page.locator(selector).setInputFiles(document)
 	}
-	async pickCostHeading() {
-        await this.waitAndClick(C.costHeadingCombobox)
-        await this.waitAndClick(C.oceanFreight)
-    }
+	
+		async rowSelectOption(row, dropdown, optionName) {
+		await this.rowClick(row, dropdown)
+		await this.waitAndClick(C.option(optionName))
+	}
+    	async rowClick(row, selector, index = 0) {
+		return await row.locator(selector).nth(index).click()
+	}
+	async rowFill(row, selector, text, index = 0) {
+		return await row.locator(selector).nth(index).fill(text)
+	}
+	async pickCostHeading(heading = 'Ocean Freight') {
+    await this.page.locator(C.costHeadingEmpty).first().click()
+    await this.waitAndFill(C.costHeadingSearch, heading)
+    await this.waitAndClick(C.costHeadingOption(heading))
+}
     async selectOption(dropdown, optionName) {
         await this.waitAndClick(dropdown)
         await this.waitAndClick(C.option(optionName))
+        await expect(this.page.getByRole('listbox')).toBeHidden()
+    }
+
+    async addCharges(addBtnLocator, charges, rowsLocator, defaultGst) {
+        for (const [i, charge] of charges.entries()) {
+            await this.waitAndClick(addBtnLocator)
+
+            const row = this.page.locator(rowsLocator).nth(i)
+
+            await row.locator('td').nth(0).getByRole('combobox').click()
+            await this.waitAndFill(C.costHeadingSearch, charge.heading)
+            await this.waitAndClick(C.costHeadingOption(charge.heading))
+
+            if (charge.unit) {
+                await row.locator('td').nth(2).locator('button[role="combobox"]').click()
+                await this.page.getByRole('option', { name: charge.unit, exact: true }).click()
+            }
+
+            if (charge.currency) {
+                await row.locator('td').nth(4).locator('button[role="combobox"]').click()
+                await this.page.getByRole('option', { name: charge.currency, exact: true }).click()
+            }
+
+            if (charge.exchangeRate) {
+                await row.locator('td').nth(5).getByRole('spinbutton').fill(String(charge.exchangeRate))
+            }
+
+            await row.locator('td').nth(6).getByRole('spinbutton').fill(String(charge.amount))
+
+            await row.locator('td').nth(8).locator('button[role="combobox"]').click()
+            await this.page.getByRole('option', { name: charge.taxMode || defaultGst, exact: true }).click()
+
+            if (charge['pp/cc']) {
+                await row.locator('td').nth(16).locator('button[role="combobox"]').click()
+                await this.page.getByRole('option', { name: charge['pp/cc'], exact: true }).click()
+            }
+        }
     }
 	async pickDate(d) {
         await this.waitAndClick(C.pickDateFirstBtn)

@@ -1,0 +1,41 @@
+{
+  "mbl": {
+    "shipmentType": "LCL Consol",
+    "direction": "Import",
+    "masterType": "AllMasters",
+    "incoterm": "EXW",
+    "service": "Port to Port",
+    "freightTerms": "Prepaid (PP)",
+    "packageType": "Pallets",
+    "noOfPkgs": "10",
+    "grossWeight": "10",
+    "grossVolume": "10",
+    "vessel": "Mblinves",
+    "voyage": "Mblinvoy",
+    "bookingPartyIndex": 0,
+    "receivingPartyIndex": 0,
+    "etd": { "nextMonth": 1, "day": "13" },
+    "eta": { "nextMonth": 2, "day": "14" },
+    "createdToast": "created"
+  },
+  "costCharges": [
+    { "heading": "Ocean Freight",        "unit": "Shipment", "currency": "USD", "exchangeRate": "",      "amount": "1500" },
+    { "heading": "Destination Handling", "unit": "Shipment", "currency": "INR", "exchangeRate": "82.35", "amount": "750"  },
+    { "heading": "Origin Handling",      "unit": "Shipment", "currency": "INR", "exchangeRate": "82.35", "amount": "1200" },
+    { "heading": "Documentation",        "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "150"  },
+    { "heading": "DC",                   "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "100"  },
+    { "heading": "CFS",                  "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "50"   }
+  ],
+  "revenueCharges": [
+    { "heading": "Origin Handling",      "unit": "Shipment", "currency": "INR", "exchangeRate": "82.35", "amount": "15"   },
+    { "heading": "Origin Charges",       "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "113"  },
+    { "heading": "DDC",                  "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "28.1" },
+    { "heading": "CC",                   "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "78"   },
+    { "heading": "Destination Charges",  "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "82"   },
+    { "heading": "Ocean Freight",        "unit": "Shipment", "currency": "INR", "exchangeRate": "",      "amount": "50"   }
+  ],
+  "debitNote": {
+    "partyType": "Booking Party (EDI)",
+    "partyOptionIndex": 0
+  }
+}

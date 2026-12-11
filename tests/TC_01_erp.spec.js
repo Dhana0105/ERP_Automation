@@ -23,8 +23,7 @@ test.describe('@ERP: MBL and HBL Management', () => {
                 await mbl.addInitialCostCharges()
             })
 
-            await test.step('Get latest confirmed MBL number', async () => {
-                await mbl.viewConfirmedMbl()
+            await test.step('Pass confirmed MBL number to HBL', async () => {
                 hbl.mblNo = mbl.mblNo
             })
 
@@ -41,6 +40,6 @@ test.describe('@ERP: MBL and HBL Management', () => {
             })
 
         }
-    )
+     )
 
 })
