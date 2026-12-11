@@ -42,23 +42,3 @@ test.describe.only('@Customer: Customer Portal', ()=>{
     })
   });
 })
-
-/*
-  await page.getByRole('link', { name: 'HBL' }).click();
-  await expect(page.getByText('san corp').first()).toBeVisible();
-  await expect(page.getByText('INNSA → USNYC').first()).toBeVisible();
-  await expect(page.getByText('pkgs · 240.000 KG').first()).toBeVisible();
-  await expect(page.getByText('CBM').first()).toBeVisible();
-  await expect(page.getByRole('cell', { name: '-₹155,531' })).toBeVisible();
-  await expect(page.getByText('Confirmed').nth(1)).toBeVisible();
-  await page.getByRole('cell', { name: 'san corp' }).first().click();
-  await page.locator('body').press('ControlOrMeta+Shift+R');
-  await page.getByRole('cell', { name: 'san corp' }).first().click();
-  await page.getByRole('link', { name: 'HBL' }).click();
-  await page.getByRole('cell', { name: 'san corp' }).first().click();
-  await page.getByRole('tab', { name: 'Sell / Revenue (10)' }).click();
-  await page.getByRole('tab', { name: 'Buy / Cost (8)' }).click();
-  await page.getByRole('tab', { name: 'Sell / Revenue (10)' }).click();
-  await page.getByRole('tab', { name: 'Buy / Cost (8)' }).click();
-  await page.getByRole('tab', { name: 'Sell / Revenue (10)' }).click();
-*/ 
