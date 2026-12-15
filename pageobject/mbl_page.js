@@ -45,4 +45,11 @@ export const mblLocators = {
   rowCurrency: ".//button[contains(.,'USD')]",        
   rowExchangeRate: './/input[contains(@class,"flex w-full")]',
   rowUnit: '(//button[contains(@class,"flex w-full")])[1]',
+
+  // ---------- builders for the manual XPath locators (used by verifyElements) ----------
+  span: (v) => `//span[normalize-space(text())='${v}']`,
+  td: (v) => `//td[text()='${v}']`,
+  p: (v) => `//p[text()='${v}']`,
+  input: (v) => `//input[@value="${v}"]`,
+  sellTab: (page) => page.locator("(//button[contains(.,'Sell / Revenue')])[1]"),
 }

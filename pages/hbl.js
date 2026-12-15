@@ -4,13 +4,15 @@ import data from '../data/erp.json'
 import { commonLocators as C } from '../pageobject/common_page.js'
 import { hblLocator as H } from '../pageobject/hbl_page.js'
 
+const soft = expect.soft
+
+
 class HBL extends BasePage {
     constructor(page) {
         super(page)
         this.hblNo = ''
         this.mblNo = ''
     }
-
     async hblcombobox() {
         await this.selectOption(H.shipmentMode, data.hbl.mode)
         await this.selectOption(H.incoterm, data.hbl.incoterm)
@@ -44,7 +46,6 @@ class HBL extends BasePage {
         await this.hblfillfield()
         await this.isElementVisible(H.cargoDetailsText, H.cargoErrorMsg)
     }
-
     // ---------- HBL: revenue charges
     async addRevenueChargesAndConfirm() {
         const r = data.revenue
@@ -73,7 +74,6 @@ class HBL extends BasePage {
         await this.waitAndClick(C.confirmBtn)
         await this.waitAndClick(H.confirmHblBtn)
     }
-
     // ---------- HBL: attach first confirmed HBL to the MBL ----------
     async attachHblToMbl() {
         await this.waitAndClick(H.hblLink)
@@ -84,7 +84,35 @@ class HBL extends BasePage {
         await this.waitAndFill(H.mblSearchInput, this.mblNo)
         await this.waitAndClick(H.numberText(this.mblNo))
         await this.waitAndClick(H.updateShipmentBtn)
+    }
+    async verifyHblList() {
+        const { page } = this
+        await page.getByRole('link', { name: 'HBL' }).click()
+        await soft(page.getByRole('cell', { name: 'CBM 2 pkgs · 240.000 KG' }).first(), 'HBL list: cargo').toBeVisible()
+        await soft(page.locator('tbody'), 'HBL list: volume').toContainText('1.000 CBM')
+        await soft(page.locator(H.customerName), 'HBL list: customer name').toBeVisible()
+        await soft(page.locator(H.listProfit), 'HBL list: profit').toBeVisible()
+        await this.waitAndClick(H.listProfit)
+    }
 
+    async verifyHblDetails() {
+        const texts = [
+            'Total Buy (Cost)', 'Total Sell (Revenue)', 'Profit / Margin', 'Packages2',
+            'Total Gross Wt240.000 KG', 'Total Volume1.000 CBM',
+            'Chargeable Volume1.000 CBM', 'B/L TypeOur BL'
+        ]
+        for (const text of texts) {
+            await soft(this.page.getByText(text), `HBL text "${text}"`).toBeVisible()
+        }
+        for (const name of [/Buy \/ Cost\s*\(8\)/, /Sell \/ Revenue\s*\(10\)/]) {
+            await soft(this.page.getByRole('tab', { name }), `HBL tab ${name}`).toBeVisible()
+        }
+        await this.verifyElements(H, data, 'hblBuy')
+        const shipmentRef = H.shipmentRef(this.readValue('scheduleId'))
+        await soft(this.page.locator(shipmentRef), 'HBL: shipment reference').toBeVisible()
+        await H.sellTab(this.page).click()
+        await this.verifyElements(H, data, 'hblSell')
+        await this.waitAndClick(shipmentRef)
     }
 }
 

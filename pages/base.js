@@ -1,6 +1,10 @@
 import { expect } from '@playwright/test'
 import { commonLocators as C } from '../pageobject/common_page.js'
 import { mblLocators as M } from '../pageobject/mbl_page.js'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const runDataFile = path.join(process.cwd(), 'data', 'runData.json')
 
 class BasePage {
 	constructor(page) {
@@ -161,7 +165,6 @@ class BasePage {
 		await this.page.waitForTimeout(2000)
 		await this.page.locator(selector).setInputFiles(document)
 	}
-
 	async rowSelectOption(row, dropdown, optionName) {
 		await this.rowClick(row, dropdown)
 		await this.waitAndClick(C.option(optionName))
@@ -182,36 +185,27 @@ class BasePage {
 		await this.waitAndClick(C.option(optionName))
 		await expect(this.page.getByRole('listbox')).toBeHidden()
 	}
-
 	async addCharges(addBtnLocator, charges, rowsLocator, defaultGst) {
 		for (const [i, charge] of charges.entries()) {
 			await this.waitAndClick(addBtnLocator)
-
 			const row = this.page.locator(rowsLocator).nth(i)
-
 			await row.locator('td').nth(0).getByRole('combobox').click()
 			await this.waitAndFill(C.costHeadingSearch, charge.heading)
 			await this.waitAndClick(C.costHeadingOption(charge.heading))
-
 			if (charge.unit) {
 				await row.locator('td').nth(2).locator('button[role="combobox"]').click()
 				await this.page.getByRole('option', { name: charge.unit, exact: true }).click()
 			}
-
 			if (charge.currency) {
 				await row.locator('td').nth(4).locator('button[role="combobox"]').click()
 				await this.page.getByRole('option', { name: charge.currency, exact: true }).click()
 			}
-
 			if (charge.exchangeRate) {
 				await row.locator('td').nth(5).getByRole('spinbutton').fill(String(charge.exchangeRate))
 			}
-
 			await row.locator('td').nth(6).getByRole('spinbutton').fill(String(charge.amount))
-
 			await row.locator('td').nth(8).locator('button[role="combobox"]').click()
 			await this.page.getByRole('option', { name: charge.taxMode || defaultGst, exact: true }).click()
-
 			if (charge['pp/cc']) {
 				await row.locator('td').nth(16).locator('button[role="combobox"]').click()
 				await this.page.getByRole('option', { name: charge['pp/cc'], exact: true }).click()
@@ -225,7 +219,6 @@ class BasePage {
 		}
 		await this.waitAndClick(C.dateCell(d.day))
 	}
-
 	async readNumber(selector, pattern) {
 		await this.isElementVisible(selector, M.mblErrorMessage)
 		const text = await this.page.locator(selector).first().textContent()
@@ -243,7 +236,6 @@ class BasePage {
 		else {
 			console.log("No session conflict")
 		}
-
 	}
 	async userAlreadyLoggedIn(popupSelector, yesButtonSelector) {
 		const popup = this.page.locator(popupSelector)
@@ -258,6 +250,35 @@ class BasePage {
 		} else {
 			console.log('Pop-up did not appear')
 		}
+	}
+	async verifyElements(locator, expected, section) {
+		for (const [tag, values] of Object.entries(expected[section])) {
+			for (const [value, count] of Object.entries(values)) {
+				const element = this.page.locator(locator[tag](value))
+				const message = `${section}: ${tag} "${value}"`
+				if (count) await expect.soft(element, message).toHaveCount(count)
+				else await expect.soft(element.first(), message).toBeVisible()
+			}
+		}
+	}
+	async getTextFrom(selector) {
+		const element = this.page.locator(selector).first()
+		await element.waitFor({ state: 'visible' })
+		return (await element.textContent()).trim()
+	}
+	// reads the schedule ID from the page and saves it, so other spec files can use it
+	async saveValue(selector, key) {
+		const value = await this.getTextFrom(selector)
+		const saved = fs.existsSync(runDataFile) ? JSON.parse(fs.readFileSync(runDataFile, 'utf8')) : {}
+		saved[key] = value
+		fs.mkdirSync(path.dirname(runDataFile), { recursive: true })
+		fs.writeFileSync(runDataFile, JSON.stringify(saved, null, 2))
+		return value
+	}
+	readValue(key) {
+		const saved = fs.existsSync(runDataFile) ? JSON.parse(fs.readFileSync(runDataFile, 'utf8')) : {}
+		if (!saved[key]) throw new Error(`"${key}" is not saved yet. Run the spec that captures it first (TC02_Allmasters).`)
+		return saved[key]
 	}
 }
 export default BasePage

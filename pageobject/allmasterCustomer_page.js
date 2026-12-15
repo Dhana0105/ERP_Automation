@@ -28,7 +28,7 @@ export const allmasterCustomerLocator = {
     commodity: '//input[@name="cargoDetails.0.commodity"]',
     hsn: '//input[@name="cargoDetails.0.hsnCode"]',
     hazardous: '//input[@name="hazardCheck"]',
-    continuebtn: '//button[text()="Continue"]',   //
+    continuebtn: '//button[text()="Continue"]',   // 
     bpSaved: '//span[text()="sanjai.s@allmasters.ai"]',
     shipperName: '//input[@name="hblName"]',
     amsYes: '//input[@name="amsByAllmasters"]',
@@ -39,5 +39,8 @@ export const allmasterCustomerLocator = {
     npSaved: '//span[text()="notify@doko.com"]',
     packingList: '#Packaging',
     confirmBooking: '//button[text()="Confirm Booking"]', //
-    yesBtn: '//button[text()="Yes"]'
+    yesBtn: '//button[text()="Yes"]',
+    shipments: '//a[text()="Shipments"]',
+    myBookings: '//a[text()="Bookings"]', 
+    bookingId: '(//h1[@class="_vesselval_1le3j_95"])[1]' 
 }    

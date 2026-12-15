@@ -4,7 +4,6 @@ import data from '../data/erp.json'
 import { commonLocators as C } from '../pageobject/common_page.js'
 import { mblLocators as M } from '../pageobject/mbl_page.js'
 
-
 class MBL extends BasePage {
     constructor(page) {
         super(page)
@@ -19,7 +18,6 @@ class MBL extends BasePage {
         await this.selectOption(C.podCombobox, data.mbl.podoption)
         await this.selectOption(M.containerType, data.mbl.containerType)
     }
-
     // ---------- MBL: create ----------    
     async createMblDraft() {
         await this.waitAndClick(M.mblLink)
@@ -39,7 +37,6 @@ class MBL extends BasePage {
         this.mblNo = mblMatch[0]
         await this.waitAndClick(M.cancelDraftBtn)
     }
-
     // ---------- MBL: open first draft ----------
     async openDraftMbl() {
         await this.waitAndClick(M.draftShipmentTab)
@@ -49,7 +46,6 @@ class MBL extends BasePage {
         await this.waitAndClick(C.editBtn)
         await this.isElementVisible(M.pageContainer, M.mblErrorMsg)
     }
-
     // ---------- MBL: initial cost charges ----------
     // async addInitialCostCharges() {
     //     const c = data.initialCosts
@@ -64,11 +60,9 @@ class MBL extends BasePage {
     //     await this.waitAndClick(C.confirmBtn)
     //     await this.waitAndClick(M.confirmMblBtn)
     // }
-
         // ---------- MBL: initial cost charges ----------
      async addInitialCostCharges() {
         const costs = data.initialCosts
-
         for (let i = 0; i < costs.length; i++) {
             const c = costs[i]
             await this.waitAndClick(M.addCostChargeBtn)
@@ -86,12 +80,10 @@ class MBL extends BasePage {
             // await this.selectOption(M.rowTax, data.gst)
         
         }
-
         await this.waitAndClick(M.updateDraftBtn)
         await this.waitAndClick(C.confirmBtn)
         await this.waitAndClick(M.confirmMblBtn)
-    }
-        
+    } 
     async viewConfirmedMbl() {
         await this.waitAndClick(M.mblLink)
         const firstMblCard = this.page.locator(M.firstMblConfirmed)
@@ -102,6 +94,16 @@ class MBL extends BasePage {
             await this.isElementVisible(M.mblHeading(this.mblNo), M.mblNoErrorMsg)
             await this.waitAndClick(M.mblDetailsText(this.mblNo))
         }
+    }
+     async verifyMblDetails() {
+        // booking number captured from the last customer booking
+        const bookingId = this.readValue('bookingId')
+        await expect.soft(this.page.locator(M.td(bookingId)), `MBL: booking number "${bookingId}"`).toBeVisible()
+
+        await this.verifyElements(M, data, 'mblSummary')
+        await this.verifyElements(M, data, 'mblBuy')
+        await M.sellTab(this.page).click()
+        await this.verifyElements(M, data, 'mblSell')
     }
 }
 
