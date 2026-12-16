@@ -3,7 +3,7 @@ import { loginAllmasters as login } from "../pageobject/login_page.js"
 import * as data from "../data/allmasters.json"
 import { masterBaseURL } from "../config.js"
 import { loginLocators as D } from '../pageobject/login_page.js'
-import {baseURL,email,password} from '../config.js'
+import {erpBaseURL,email,password} from '../config.js'
 
 
 class Login extends BasePage {
@@ -15,7 +15,7 @@ class Login extends BasePage {
         return this.waitForPageLoad()
     }
     async login() {
-        await this.open(baseURL)
+        await this.open(erpBaseURL)
         await this.waitAndFill(D.loginEmail, email)
         await this.waitAndFill(D.loginPassword, password)
         await this.waitAndClick(D.signInBtn)

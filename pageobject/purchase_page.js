@@ -1,42 +1,62 @@
 export const purchaseLocators = {
-  // ---------- navigation ----------
+  createMblBtn: 'role=button[name="Create MBL"]',
+  vesselNameInput: 'role=textbox[name="Enter vessel name"]',
+  voyageInput: 'role=textbox[name="Voyage no."]',
+  pickDateBtn: 'role=button[name="Pick a date"]',
+  nextMonthBtn: 'role=button[name="Go to next month"]',
+  addRevenueChargeBtn: 'role=button[name="Add Revenue Charge"]',
+  lclTypeBtn: 'role=button[name="LCL"]',
+  commodityInput: 'role=textbox[name="Commodity *"]',
+  hsCodeInput: 'role=textbox[name="HS Code *"]',
+  weightPerPackageInput: 'role=spinbutton[name="Wt/Pkg (KG) *"]',
+  packagesInput: 'role=textbox[name="No. of Pkgs *"]',
+  addCostLineBtn: 'role=button[name="Add Cost Line"]',
   purchasesLink: 'role=link[name="Purchases"]',
-
-  // ---------- create / open invoice ----------
   createPurchaseInvoiceBtn: 'role=button[name="Create Purchase Invoice"]',
-  purchaseInvoiceForm: '#purchase-invoice-form',
-
-  // ---------- vendor / source ----------
-  vendorCombobox: '[role="combobox"]:has-text("Select vendor")',
-  vendorOption: (name) => `role=option[name="${name}"]`,
-  sourceCombobox: '[role="combobox"]:has-text("Select source")',
+  invoiceNumberInput: 'role=textbox[name="Invoice number *"]',
   sourceSearchInput: '[placeholder="Search sources…"]',
   suggestionsListbox: 'role=listbox[name="Suggestions"]',
-
-  // ---------- invoice basics ----------
-  invoiceNumberInput: 'role=textbox[name="Invoice number *"]',
-
-  // ---------- cost line table ----------
+  updateMblBtn: 'role=button[name="Update MBL"]',
+  openSourceBtn: 'role=button[name="Open Source"]',
+  mblHeading: (mblNumber) => `role=heading[name="${mblNumber}"]`,
+  firstListItem: 'role=listitem',
+  hblButton: (hblNumber) => `role=button[name="${hblNumber}"]`,
+  totalsGroup: 'role=group',
+  form: 'form',
+  combobox: 'role=combobox',
+  option: (name) => `role=option[name="${name}"]`,
+  firstOption: 'role=option',
+  gridCell: (name) => `role=gridcell[name="${name}"]`,
+  radio: (name) => `role=radio[name="${name}"]`,
+  spinbutton: 'role=spinbutton',
+  row: (name) => `role=row[name="${name}"]`,
+  heading: (name) => `role=heading[name="${name}"]`,
+  tableCell: (index) => `td:nth-of-type(${index + 1})`,
+  tableInput: 'input',
+  purchaseInvoiceForm: '#purchase-invoice-form',
+  vendorCombobox: '[role="combobox"]:has-text("Select vendor")',
+  sourceCombobox: '[role="combobox"]:has-text("Select source")',
   costLineRows: '#purchase-invoice-form table tbody tr',
-  addCostLineBtn: 'role=button[name="Add Cost Line"]',
   costHeadingSearch: '[placeholder="Search cost heading..."]',
-
-  // ---------- totals / TDS / attachment ----------
   totalsContainer: '.flex.flex-col.items-end.gap-2.text-right',
   tdsCheckbox: 'role=checkbox[name="TDS"]',
   invoiceAttachmentBtn: 'role=button[name="Invoice Attachment"]',
   fileInput: 'input[type="file"]',
-
-  // ---------- purchase list ----------
-  purchaseListSearchInput: 'role=textbox[name="Search by invoice number"]',
-  editBtn: 'role=button[name="Edit"]',
+  searchInvoiceInput: 'role=textbox[name="Search by invoice number"]',
   saveChangesBtn: 'role=button[name="Save Changes"]',
-
-  // ---------- MBL view (post-purchase verification) ----------
+  mblBuyCostTab: (count) => `role=tabpanel[name="Buy / Cost (${count})"]`,
+  mblCostRows: 'table:first-of-type tbody tr',
+  addMblCostChargeBtn: 'role=button[name="Add Cost Charge"]',
   mblLink: 'role=link[name="MBL"]',
-  mblSearchInput: 'role=textbox[name="Search shipment, consol, MBL"]',
-  mblSearchOption: (mbl) => `role=option[name="${mbl}"]`,
-  mblBuyCostTabpanel: (count) => `role=tabpanel[name="Buy / Cost (${count})"]`,
   hblLink: 'role=link[name="HBL"]',
-  mblForm: 'form'
+  hblNewButton: 'role=button[name="New HBL"]',
+  bookingPartyCombobox: '[role="combobox"]:has-text("Search booking party...")',
+  receivingPartyCombobox: '[role="combobox"]:has-text("Search receiving party...")',
+  saveShipmentBtn: 'role=button[name="Save Shipment"]',
+  updateShipmentBtn: 'role=button[name="Update Shipment"]',
+  editBtn: 'role=button[name="Edit"]',
+  mblForm: 'form',
+  lengthInput: 'input[name="lclCargo.0.length"]',
+  breadthInput: 'input[name="lclCargo.0.breadth"]',
+  heightInput: 'input[name="lclCargo.0.height"]'
 };

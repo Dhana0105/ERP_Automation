@@ -1,90 +1,32 @@
-// import { test, expect } from '../fixtures/Fixture.js';
-// import { writeFile } from 'node:fs/promises';
+import test from '../fixtures/fixture.js'
+import { saveFailures } from "../utils/failure.Report.js"
 
-// const PURCHASE_INVOICE_NUMBER = `Invoice:${Date.now()}`;
-// const MBL_NUMBER = process.env.MBL_NUMBER || '';
+test.describe('@ERP: MBL and HBL Management', () => {
+    test.beforeEach('Login', async ({ login }) => {
+        await login.login()
+    })
+    test.afterEach(async ({ }, testInfo) => {
+        saveFailures(testInfo)
+    })
+    test('@ERP_Flow: Create purchase invoice against MBL and HBL',
+        async ({ purchase }) => {
+            const mblNumber = await test.step('Create MBL with buy-cost estimates', async () => {
+                return purchase.createMblWithCosts()
+            })
+            const hblNumber = await test.step('Create HBL and attach it to the MBL', async () => {
+                return purchase.createHblAndAttachToMbl(mblNumber)
+            })
+            const invoiceNumber = `Invoice:${Date.now()}`
 
-// // test.use({
-// //   viewport: { height: 585, width: 1265 }
-// // });
-
-// test.afterEach(async ({}, testInfo) => {
-//   if (testInfo.errors.length === 0) return;
-//   const reportPath = testInfo.outputPath('assertion-failures.txt');
-//   const failures = testInfo.errors
-//     .map((error, index) => `${index + 1}. ${error.message}`)
-//     .join('\n\n');
-//   await writeFile(reportPath, failures, 'utf8');
-//   await testInfo.attach('assertion-failures.txt', {
-//     path: reportPath,
-//     contentType: 'text/plain'
-//   });
-// });
-
-// test('TC_05 - Create purchase invoice against MBL and verify on MBL/HBL', async ({
-//   page,
-//   purchasePage,
-//   purchaseTestData
-// }) => {
-//   test.skip(!MBL_NUMBER, 'Set MBL_NUMBER env var to run this test.');
-
-//   /* ---------- Login ---------- */
-//   await page.goto('http://erp.ams.ai/login');
-//   await page.getByRole('textbox', { name: 'Email address' }).click();
-//   await page.getByRole('textbox', { name: 'Email address' }).fill('admin@system.com');
-//   await page.getByRole('textbox', { name: '••••••••••' }).click();
-//   await page.getByRole('textbox', { name: '••••••••••' }).fill('Admin@123');
-//   await page.getByRole('button', { name: 'Sign In' }).click();
-
-//   /* ---------- Create purchase invoice ---------- */
-//   await purchasePage.navigateToPurchases();
-//   await purchasePage.openCreatePurchaseInvoice();
-//   await purchasePage.selectVendor(purchaseTestData.purchaseInvoice.vendorRegex);
-//   await purchasePage.selectSource(MBL_NUMBER);
-
-//   await purchasePage.verifyReferenceBlock(
-//     purchaseTestData.expected.referenceBlock,
-//     MBL_NUMBER
-//   );
-//   await purchasePage.verifyCurrency(purchaseTestData.expected.currencyText);
-
-//   await purchasePage.fillInvoiceNumber(PURCHASE_INVOICE_NUMBER);
-//   await purchasePage.addCostLines(purchaseTestData.costLines);
-
-//   await purchasePage.verifyTotalsBeforeTds(purchaseTestData.expected.totalsBeforeTds);
-//   await purchasePage.toggleTds();
-//   await purchasePage.verifyTotalsAfterTds(purchaseTestData.expected.totalsAfterTds);
-
-//   await purchasePage.uploadInvoiceAttachment(
-//     purchaseTestData.purchaseInvoice.attachmentFile
-//   );
-//   await purchasePage.verifyAttachmentBlock(
-//     purchaseTestData.expected.attachmentBlock,
-//     purchaseTestData.purchaseInvoice.attachmentFile
-//   );
-
-//   await purchasePage.submitInvoice();
-
-//   /* ---------- Verify MBL reflects purchase actuals ---------- */
-//   await purchasePage.openMblFromSearch(MBL_NUMBER);
-//   await purchasePage.verifyMblVendorActualBlock(
-//     purchaseTestData.expected.mblVendorActualBlock
-//   );
-//   await purchasePage.verifyMblCommercial(
-//     purchaseTestData.expected.mblCommercialAfterPurchase
-//   );
-
-//   /* ---------- Verify HBL remains unaffected ---------- */
-//   await page.getByRole('link', { name: 'HBL' }).click();
-//   await purchasePage.verifyMblCommercial(
-//     purchaseTestData.expected.hblUnaffectedCostBlock
-//   );
-
-//   /* ---------- Open invoice from list & re-save ---------- */
-//   await purchasePage.searchInvoice(PURCHASE_INVOICE_NUMBER);
-//   await purchasePage.openInvoiceRow(
-//     PURCHASE_INVOICE_NUMBER,
-//     purchaseTestData.purchaseInvoice.vendor
-//   );
-//   await purchasePage.editAndSaveInvoice();
-// });
+            await test.step('Create purchase invoice against the MBL', async () => {
+                await purchase.createPurchaseInvoice(mblNumber, invoiceNumber)
+            })
+            await test.step('Verify MBL vendor actuals and unchanged HBL totals', async () => {
+                await purchase.verifyMblPurchaseAndHbl(mblNumber, hblNumber)
+            })
+            await test.step('Reopen and save the purchase invoice', async () => {
+                await purchase.editAndSaveInvoice(invoiceNumber)
+            })
+        }
+    )
+})

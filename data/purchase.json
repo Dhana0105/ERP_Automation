@@ -2,18 +2,78 @@
   "purchaseInvoice": {
     "vendor": "abc us limited",
     "vendorRegex": "abc us limited",
+    "attachmentDirectory": "Document",
     "attachmentFile": "ie.pdf"
   },
+  "mbl": {
+    "shipmentType": "LCL Consol",
+    "direction": "Export",
+    "masterType": "AllMasters",
+    "carrier": "Evergreen",
+    "vessel": "purchase vessel",
+    "voyage": "purchase voyage",
+    "containerType": "40GP",
+    "etd": { "nextMonth": 1, "day": "14" },
+    "eta": { "nextMonth": 2, "day": "14" },
+    "pol": "INNSA - Nhava Sheva",
+    "pod": "USNYC - New York",
+    "numberPrefix": "NSACS",
+    "buyCostCount": 6
+  },
+  "hbl": {
+    "mode": "Sea Export",
+    "incoterm": "FOB",
+    "movement": "Port to Port",
+    "freightTerm": "Prepaid (PP)",
+    "blType": "Our BL",
+    "salesperson": "Bharani kumaR",
+    "packageType": "Cartons",
+    "commodity": "Garments",
+    "hsCode": "61091000",
+    "length": "100",
+    "breadth": "100",
+    "height": "100",
+    "weightPerPackage": "10",
+    "packages": "10"
+  },
+  "gst": "GST not Applicable",
+  "routes": {
+    "mblCreate": "**/consol/new",
+    "hblList": "**/shipments"
+  },
+  "mblCosts": [
+    { "heading": "Origin Handling", "search": "origin Handling", "unit": "Container", "currency": "INR", "exchangeRate": "1", "amount": "45000" },
+    { "heading": "Origin DOC Fee", "search": "origin", "unit": "Shipment", "currency": "INR", "exchangeRate": "1", "amount": "1246" },
+    { "heading": "Ocean Freight", "search": "ocea", "unit": "Container", "currency": "USD", "exchangeRate": "1", "amount": "5100" },
+    { "heading": "DDC", "search": "ddc", "unit": "Container", "currency": "USD", "exchangeRate": "1", "amount": "1265" },
+    { "heading": "Destination Handling", "search": "destin", "unit": "Container", "currency": "USD", "exchangeRate": "1", "amount": "1400" },
+    { "heading": "DCFS Doc Charge", "search": "dcf", "unit": "Shipment", "currency": "USD", "exchangeRate": "1", "amount": "20" }
+  ],
+  "hblRevenueCharges": [
+    { "heading": "Origin Handling", "unit": "CBM", "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "260", "pp/cc": "PP" },
+    { "heading": "Origin DOC Fee", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "15", "pp/cc": "PP" },
+    { "heading": "DDC", "unit": "CBM", "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "28.1", "pp/cc": "PP" },
+    { "heading": "Booking Fee", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "25", "pp/cc": "CC" },
+    { "heading": "Destination Handling", "unit": "CBM", "qty": "10", "currency": "USD", "exchangeRate": "92.81", "amount": "364", "pp/cc": "CC" },
+    { "heading": "Ocean Freight", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "113", "pp/cc": "CC" },
+    { "heading": "AMS", "unit": "BL", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "25", "pp/cc": "CC" }
+  ],
   "costLines": [
-    { "addUnder": "Origin Handling",      "search": "origin Handling",     "heading": "Origin Handling",      "unit": "CBM",      "qty": "10", "amount": 160, "taxMode": "GST not Applicable" },
-    { "addUnder": "Origin DOC Fee",       "search": "origin DOC Fee",      "heading": "Origin DOC Fee",       "unit": "Shipment", "qty": "1",  "amount": 80,  "taxMode": "GST not Applicable" },
-    { "addUnder": "Ocean Freight",        "search": "ocean Freight",       "heading": "Ocean Freight",        "unit": "CBM",      "qty": "10", "amount": 120, "taxMode": "GST not Applicable" },
-    { "addUnder": "Destination Handling", "search": "destination Handling", "heading": "Destination Handling", "unit": "CBM",      "qty": "10", "amount": 180, "taxMode": "GST not Applicable" },
-    { "addUnder": "DDC",                  "search": "ddc",                  "heading": "DDC",                  "unit": "Shipment", "qty": "1",  "amount": 60,  "taxMode": "GST not Applicable" },
-    { "addUnder": "Direct",               "search": "trucking Cost",        "heading": "Trucking Cost",        "unit": "Shipment", "qty": "1",  "amount": 130, "taxMode": "CGST + SGST 5%" },
-    { "addUnder": "Direct",               "search": "ows",                  "heading": "OWS",                  "unit": "CBM",      "qty": "10", "amount": 20,  "taxMode": "GST not Applicable" }
+    { "addUnder": "Origin Handling", "search": "origin Handling", "heading": "Origin Handling", "unit": "CBM", "qty": "10", "amount": 160, "taxMode": "GST not Applicable" },
+    { "addUnder": "Origin DOC Fee", "search": "origin DOC Fee", "heading": "Origin DOC Fee", "unit": "Shipment", "qty": "1", "amount": 80, "taxMode": "GST not Applicable" },
+    { "addUnder": "Ocean Freight", "search": "ocean Freight", "heading": "Ocean Freight", "unit": "CBM", "qty": "10", "amount": 120, "taxMode": "GST not Applicable" },
+    { "addUnder": "Destination Handling", "search": "destination Handling", "heading": "Destination Handling", "unit": "CBM", "qty": "10", "amount": 180, "taxMode": "GST not Applicable" },
+    { "addUnder": "DDC", "search": "ddc", "heading": "DDC", "unit": "Shipment", "qty": "1", "amount": 60, "taxMode": "GST not Applicable" },
+    { "addUnder": "Direct", "search": "trucking Cost", "heading": "Trucking Cost", "unit": "Shipment", "qty": "1", "amount": 130, "taxMode": "CGST + SGST 5%" },
+    { "addUnder": "Direct", "search": "ows", "heading": "OWS", "unit": "CBM", "qty": "10", "amount": 20, "taxMode": "GST not Applicable" }
   ],
   "expected": {
+    "mblGrandTotal": "Grand totalExcl GST: ₹54,031.00Incl GST: ₹54,031.00",
+    "mblTotals": "Total Buy (Cost)Excl: ₹54,031.00Incl: ₹54,031.00Total Sell (Revenue)Excl: ₹0.00Incl: ₹0.00Profit / MarginExcl: -₹54,031.00Incl: -₹54,031.00",
+    "hblCbms": "Total CBM:10.000Total Gross Wt:100.000 KGChargeable Vol:10.000 CBM",
+    "hblRevenueTotal": "Excl GST: ₹621,734.19",
+    "hblShipment": "LCLFOBPrepaidRouteINNSA - Nhava ShevaUSNYC - New YorkCargoPackages10Total Gross Wt100.000 KGTotal Volume10.000 CBMChargeable Volume10.000 CBMDocumentsB/L TypeOur BL",
+    "linkedTotals": "Total Buy (Cost)Excl: ₹54,031.00Incl: ₹54,031.00Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹567,703.19Incl: ₹567,703.19",
     "referenceBlock": "ReferencesOrder Number{{MBL}}Master Number—RoutePOR—POLINNSA - Nhava ShevaPODUSNYC - New YorkFinal destination—CargoContainer Number—Gross Volume10 CBMGross Weight100 KGPackages10Carrier & shippingShipping LineEvergreenVessel / Voyagepurchase vessel / purchase voyageSB No & Date—",
     "currencyText": "INR",
     "totalsBeforeTds": "TDSPayment of Contractors for Others[2%]Payment of Contractors for Others[2%]Subtotal: ₹5,070.00CGST (2.50%): ₹3.25SGST (2.50%): ₹3.25Total: ₹5,076.50",
@@ -22,6 +82,8 @@
     "mblCommercialAfterPurchase": "ConfirmedExportSea ExportEvergreenRouteINNSA - Nhava ShevaUSNYC - New Yorkpurchase vessel/ purchase voyageETD: 2027-01-14ETA: 2027-02-14Shipments1Packages10Weight100.000 KGVolume10.000 CBMContainer LoadCBM15%Weight0%CommercialTotal Buy (Cost)Excl: ₹5,090.00Incl: ₹5,096.50Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹616,644.19Incl: ₹616,637.69",
     "mblVendorActualBlock": "Buy estimate vs vendor actualHover any buy row to highlight the matching estimate/actual line.Cost headingInvoice #Invoice VendorEstimateActualVarianceEffective incl. GSTOrigin Handling{{INVOICE}}abc us limited₹45,000.00₹1,600.00-₹43,400.00₹1,600.00Origin DOC Fee{{INVOICE}}abc us limited₹1,246.00₹80.00-₹1,166.00₹80.00Ocean Freight{{INVOICE}}abc us limited₹5,100.00₹1,200.00-₹3,900.00₹1,200.00DDC{{INVOICE}}abc us limited₹1,265.00₹60.00-₹1,205.00₹60.00Destination Handling{{INVOICE}}abc us limited₹1,400.00₹1,800.00₹400.00₹1,800.00DCFS Doc Charge——₹20.00——₹20.00Trucking Cost From place to place (actual only){{INVOICE}}abc us limited—₹130.00₹130.00₹136.50OWS (actual only){{INVOICE}}abc us limited—₹200.00₹200.00₹200.00Variance total (excl. GST)-₹48,941.00₹5,096.50Variance incl. GST-₹48,934.50",
     "mblGrandTotalAfterPurchase": "Total Buy (Cost)Excl: ₹5,090.00Incl: ₹5,096.50Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹616,644.19Incl: ₹616,637.69",
+    "linkedHblCommercial": "Linked HBL commercial (read-only)Shipment NoPOLPODBooking partyBuySellProfit{{HBL}}INNSAUSNYCabc logistics₹5,090.00₹621,734.19₹616,644.19",
+    "hblBuyEstimateBlock": "EstimateBuy charges shown below are estimates until vendor actuals are reconciled.Cost HeadingDescriptionUnitQtyCurrencyEx. RateAmountTotal (Excl GST)Tax ModeCGST %CGST AmtSGST %SGST AmtIGST %IGST AmtTotal (Incl GST)Origin HandlingFrom MBLOrigin HandlingContainer1INR1₹45,000.00₹45,000.00NONE0₹0.000₹0.000₹0.00₹45,000.00Origin DOC FeeFrom MBLOrigin DOC FeeShipment1INR1₹1,246.00₹1,246.00NONE0₹0.000₹0.000₹0.00₹1,246.00Ocean FreightFrom MBLOcean FreightContainer1USD1$5,100.00₹5,100.00NONE0₹0.000₹0.000₹0.00₹5,100.00DDCFrom MBLDDCContainer1USD1$1,265.00₹1,265.00NONE0₹0.000₹0.000₹0.00₹1,265.00Destination HandlingFrom MBLDestination HandlingContainer1USD1$1,400.00₹1,400.00NONE0₹0.000₹0.000₹0.00₹1,400.00DCFS Doc ChargeFrom MBLDCFS Doc ChargeShipment1USD1$20.00₹20.00NONE0₹0.000₹0.000₹0.00₹20.00Grand totalExcl GST: ₹54,031.00Incl GST: ₹54,031.00",
     "hblUnaffectedCostBlock": "Total Buy (Cost)Excl: ₹54,031.00Incl: ₹54,031.00Total Sell (Revenue)Excl: ₹621,734.19Incl: ₹621,734.19Profit / MarginExcl: ₹567,703.19Incl: ₹567,703.19"
   }
 }
