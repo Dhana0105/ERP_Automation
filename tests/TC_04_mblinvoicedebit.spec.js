@@ -2,8 +2,8 @@ import test from '../fixtures/fixture.js'
 
 test.describe('@ERP: MBL Invoice and Debit Note', () => {
 
-    test.beforeEach('Login', async ({ loginpage }) => {
-        await loginpage.login()
+    test.beforeEach('Login', async ({ login }) => {
+        await login.login()
     })
 
     test('@ERP_MBL_Invoice_Debit: Create MBL with multiple costs/revenues, create invoice and debit note',
