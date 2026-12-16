@@ -41,4 +41,16 @@ export const hblLocator =
   errorMsg: 'Element is not visible',
   firstHblDrafthblno:"(//div[contains(@class,'flex items-center')])[5]",
   hblNotification : 'role=region[name="Notifications alt+T"] >> role=listitem',
+   // builders for the manual XPath locators
+    span: (v) => `//span[normalize-space(text())='${v}']`,
+    td: (v) => `//td[text()='${v}']`,
+    p: (v) => `//p[text()='${v}']`,
+    input: (v) => `//input[@value="${v}"]`,
+
+    customerName: "(//span[text()='san corp'])[1]",
+    // list row is opened with the loss amount; contains() so it works with or without decimals
+    listProfit: "(//td[contains(text(),'-₹219,589')])[1]",
+    sellTab: (page) => page.locator("(//button[contains(.,'Sell / Revenue')])[1]"),
+    // schedule ID is created on every run, so it is passed in
+    shipmentRef: (id) => `//span[normalize-space(text())='${id}']`
 }

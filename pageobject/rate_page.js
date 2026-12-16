@@ -25,5 +25,6 @@ confirmBtn: '//button[text()="Confirm"]',
 yesBtn: '//button[text()="Yes"]', // same used in allmasterCustomer_page.js
 adminFullListApprove: '//p[text()="Approve"]',
 adminPreviewBtn: '//h1[text()="Preview Rate"]',
-adminApprovalBtn: '//button[text()="Approve"]'
+adminApprovalBtn: '//button[text()="Approve"]',
+adminScheduleId: "(//div[@class='MuiDataGrid-cellContent'])[1]"
 }

@@ -131,8 +131,36 @@
   { "heading": "Destination Handling", "unit":"CBM","qty":"10", "currency": "USD", "exchangeRate": "92.81", "amount": "364", "pp/cc": "CC" },
   { "heading":"Ocean Freight", "unit": "Shipment", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "113", "pp/cc": "CC" },
   { "heading": "AMS", "unit": "BL", "qty": "1", "currency": "USD", "exchangeRate": "92.81", "amount": "25", "pp/cc": "CC" }
-]
-
-
-  
+],
+  "hblBuy": {
+    "span": { "AMS": 1, "DO Fee": 1, "Origin Handling": 2, "Origin DOC Fee": 2, "Ocean Freight": 2, "DDC": 2, "Destination Handling": 2, "DDO": 2, "BL": 1, "Shipment": 3, "Container": 4, "USD": 2 },
+    "td": { "USD": 4, "INR": 2, "92.8": 4, "₹15,000.00": 3, "₹415.33": 3, "$1,700.00": 1, "₹157,760.00": 2, "$421.67": 1, "₹39,130.66": 2, "$466.67": 1, "₹43,306.66": 2, "$6.67": 1, "₹618.66": 2 },
+    "input": { "92.8": 2, "25": 1, "₹2,320.00": 2, "75": 1, "₹6,960.00": 2 },
+    "p": { "₹265,511.31": 4, "-₹219,589.23": 2 }
+  },
+  "hblSell": {
+    "span": { "Origin DOC Fee": 1, "DDC": 1, "DO Fee": 1, "CC Fee": 1, "Ocean Freight": 1, "Origin Handling": 1, "Destination Handling": 1, "OWS": 1, "Booking Fee": 1, "AMS": 1, "Shipment": 4, "CBM": 5, "BL": 1, "USD": 10, "PP": 4, "CC": 6 },
+    "input": {
+      "Origin DOC Fee": 1, "DDC": 1, "DO Fee": 1, "CC Fee": 1, "Ocean Freight": 1, "Origin Handling": 1, "Destination Handling": 1, "OWS": 1, "Booking Fee": 1, "AMS": 1,
+      "1.000": 5, "1": 5, "92.8": 10, "13": 1, "28.1": 1, "75": 1, "25": 3, "113": 1, "46": 1, "84": 1, "60.75": 1,
+      "₹1,206.40": 2, "₹2,607.68": 2, "₹6,960.00": 2, "₹2,320.00": 6, "₹10,486.40": 2, "₹4,268.80": 2, "₹7,795.20": 2, "₹5,637.60": 2
+    },
+    "p": { "₹45,922.08": 4 }
+  },
+  "mblSummary": {
+    "p": { "₹787,254.00": 6, "-₹667,189.36": 4 },
+    "td": { "₹265,511.31": 1, "₹45,922.08": 1, "-₹219,589.23": 1 }
+  },
+  "mblBuy": {
+   "span": { "Origin Handling": 1, "Origin DOC Fee": 1, "Ocean Freight": 1, "DDC": 1, "Destination Handling": 1, "DDO": 1, "AMS": 4, "DO Fee": 4, "Container": 4, "Shipment": 4, "BL": 2, "USD": 4, "INR": 2 },
+    "td": { "USD": 4, "92.8": 4, "$25.00": 2, "$75.00": 2, "₹2,320.00": 4, "₹6,960.00": 4 },
+    "input": {
+      "Origin Handling": 1, "Origin DOC Fee": 1, "Ocean Freight": 1, "DDC": 1, "Destination Handling": 1, "DDO": 1,
+      "92.8": 4, "45000": 1, "₹45,000.00": 2, "1246": 1, "₹1,246.00": 2, "5100": 1, "₹473,280.00": 2, "1265": 1, "₹117,392.00": 2, "1400": 1, "₹129,920.00": 2, "20": 1, "₹1,856.00": 2
+    }
+  },
+  "mblSell": {
+    "span": { "Origin DOC Fee": 6, "DDC": 6, "DO Fee": 4, "CC Fee": 2, "Ocean Freight": 6, "Origin Handling": 6, "Destination Handling": 6, "OWS": 4, "Booking Fee": 6, "AMS": 4 },
+    "p": { "₹120,064.64": 6 }
+  }
 }

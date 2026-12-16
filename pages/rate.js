@@ -40,9 +40,10 @@ class Rate extends BasePage {
     }
     async adminApproval() {
         await this.waitAndClick(rate.rateLink)
+        await this.saveValue(rate.adminScheduleId, 'scheduleId')
         await this.waitAndClick(rate.adminFullListApprove)
         await this.waitAndClick(rate.adminPreviewBtn)
-        await this.waitAndClick(rate.adminApprovalBtn)
+        await this.waitAndClick(rate.adminApprovalBtn)  
         await this.waitAndClick(rate.yesBtn)
     }
 

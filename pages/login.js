@@ -19,7 +19,6 @@ class Login extends BasePage {
         await this.waitAndFill(D.loginEmail, email)
         await this.waitAndFill(D.loginPassword, password)
         await this.waitAndClick(D.signInBtn)
-        await this.waitForPageLoad()
     }
     async rdtCredentials(){
         await this.selectValueFromDropdown(login.selectType, data.loginType)

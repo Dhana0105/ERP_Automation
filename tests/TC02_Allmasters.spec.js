@@ -1,4 +1,5 @@
 import test from "../fixtures/fixture.js"
+import { saveFailures } from "../utils/failureReport.js"
 
 test.describe('@RDT: Schedule and Rate Management', () => {
   test.beforeEach(async ({ login }) => {
@@ -41,4 +42,26 @@ test.describe('@Customer: Customer Portal', ()=>{
       await customer.thirdBooking()
     })
   });
+})
+test.describe('@ERP: HBL and MBL verification', () => {
+  test.beforeEach(async ({ login }) => {
+    await test.step('Logged in as Admin on ERP',async()=>{
+      await login.login()
+    })
+  })
+
+  test.afterEach(async ({}, testInfo) => {
+    saveFailures(testInfo)
+  })
+
+  test('@ERP_Values: Verify HBL and MBL charges', async ({ hbl, mbl }) => {
+    test.setTimeout(900_000) // each failed check waits about 5s
+    await test.step('Verify HBL', async () => {
+      await hbl.verifyHblList()
+      await hbl.verifyHblDetails()
+    })
+    await test.step('Verify MBL', async () => {
+      await mbl.verifyMblDetails()
+    })
+  })
 })

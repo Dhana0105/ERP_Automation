@@ -1,7 +1,7 @@
 // ---------- login ----------
 export const loginLocators = {
-  loginEmail: 'role=textbox[name="Email address"]',
-  loginPassword: 'role=textbox[name="••••••••••"]',
+  loginEmail: '#email',
+  loginPassword: '#password',
   signInBtn: 'role=button[name="Sign In"]'
 }
 export const loginAllmasters = {

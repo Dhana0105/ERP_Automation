@@ -109,8 +109,13 @@ class AllmasterCustomer extends BasePage {
         await this.waitAndClick(customer.continuebtn)
         await this.waitAndClick(customer.confirmBooking)
         await this.waitAndClick(customer.yesBtn)
+        await this.captureBookingId()
     }
-
+    async captureBookingId(){
+        await this.waitAndClick(customer.shipments)
+        await this.waitAndClick(customer.myBookings)
+        await this.saveValue(customer.bookingId, 'bookingId')
+    }
 
 }
 export default AllmasterCustomer
